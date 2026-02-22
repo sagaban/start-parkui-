@@ -30,7 +30,6 @@ export const ConfirmSignOut = (props: {
   const isOpen = isControlled ? props.open : internal.isOpen;
   const close = isControlled ? (props.onClose ?? (() => {})) : internal.close;
 
-  // eslint-disable-next-line @eslint-react/no-clone-element
   const trigger =
     props.children && !isControlled
       ? cloneElement(props.children, { onClick: internal.open })
