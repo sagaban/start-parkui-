@@ -76,3 +76,6 @@ styled-system-studio
 # zed
 /.zed/*
 !/.zed/settings.example.json
+
+# claude
+.claude/settings.local.json
