@@ -1,0 +1,78 @@
+{
+  "common": {
+    "title": {
+      "label": "Título",
+      "required": "El título es obligatorio",
+      "alreadyUsed": "Título ya usado con el mismo autor"
+    },
+    "author": {
+      "label": "Autor"
+    },
+    "genre": {
+      "label": "Género"
+    },
+    "publisher": {
+      "label": "Editorial"
+    },
+    "notFound": "No hay libros disponibles",
+    "loadMore": "Cargar más libros",
+    "byCapitalized": "Por"
+  },
+  "app": {
+    "list": {
+      "title": "Libros"
+    }
+  },
+  "manager": {
+    "list": {
+      "title": "Libros",
+      "loadMore": "Cargar más",
+      "showing": "Mostrando {{count}} de {{total}}",
+      "searchResults": "{{total}} resultados para \"{{searchTerm}}\""
+    },
+    "detail": {
+      "editButton": {
+        "label": "Editar"
+      },
+      "deleteButton": {
+        "label": "Eliminar"
+      },
+      "deleted": "Libro eliminado",
+      "deleteError": "Error al eliminar el libro",
+      "confirmDeleteTitle": "Eliminar \"{{title}}\"",
+      "confirmDeleteDescription": "Estás a punto de eliminar permanentemente este libro. Esta acción no se puede deshacer."
+    },
+    "form": {
+      "titleAlreadyExist": "Ya existe un libro de este autor"
+    },
+    "new": {
+      "title": "Nuevo Libro",
+      "createButton": {
+        "label": "Crear"
+      },
+      "createError": "Error al crear un libro"
+    },
+    "update": {
+      "title": "Actualizar Libro",
+      "updateButton": {
+        "label": "Guardar"
+      },
+      "updateError": "Error al actualizar un libro"
+    },
+    "uploadCover": "Subir Portada",
+    "uploadErrors": {
+      "NOT_AUTHENTICATED": "Debes estar autenticado para poder subir una nueva portada",
+      "UNAUTHORIZED": "No tienes permiso para cambiar la portada del libro",
+      "unknown": "Ocurrió un error desconocido durante la subida",
+      "invalid_request": "Solicitud de subida inválida",
+      "no_files": "No se seleccionaron archivos para subir",
+      "s3_upload": "Error al subir el archivo al almacenamiento",
+      "file_too_large": "El archivo es demasiado grande. El tamaño máximo es 100MB",
+      "invalid_file_type": "Tipo de archivo inválido. Solo se permiten imágenes PNG, JPEG, WebP y GIF",
+      "rejected": "La subida fue rechazada",
+      "too_many_files": "Demasiados archivos seleccionados",
+      "aborted": "La subida fue cancelada",
+      "failed": "La subida falló"
+    }
+  }
+}

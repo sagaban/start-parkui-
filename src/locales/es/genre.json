@@ -1,0 +1,9 @@
+{
+  "common": {
+    "name": {
+      "label": "Nombre",
+      "required": "El nombre es obligatorio",
+      "alreadyUsed": "El género ya existe"
+    }
+  }
+}

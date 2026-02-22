@@ -1,0 +1,31 @@
+{
+  "languages": {
+    "label": "Idioma",
+    "values": {
+      "en": "Inglés",
+      "fr": "Francés",
+      "ar": "Árabe",
+      "sw": "Suajili",
+      "es": "Español"
+    }
+  },
+  "themes": {
+    "label": "Tema",
+    "values": {
+      "system": "Sistema (auto)",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
+  "actions": {
+    "back": "Volver",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "update": "Actualizar"
+  },
+  "errors": {
+    "required": "Obligatorio"
+  }
+}

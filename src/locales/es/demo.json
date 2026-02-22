@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "title": "Bienvenido a Start UI [web]",
+    "description": "Un starter frontend con opiniones creado y mantenido por el equipo de BearStudio y otros colaboradores. Representa la pila tecnológica actualizada de nuestro equipo que usamos al crear aplicaciones web para nuestros clientes.",
+    "documentation": "Documentación",
+    "openIssue": "Abrir Incidencia"
+  },
+  "appSwitch": {
+    "youAreHere": "Estás aquí",
+    "noAccess": "Acceso Denegado",
+    "app": {
+      "title": "App",
+      "description": "Una aplicación simple, mobile-first",
+      "goTo": "Ir a /app"
+    },
+    "manager": {
+      "title": "Administrador",
+      "description": "Una aplicación avanzada, estilo admin",
+      "goTo": "Ir a /manager"
+    }
+  }
+}
