@@ -14,18 +14,20 @@ import { useTranslation } from 'react-i18next';
 import { css } from 'styled-system/css';
 import { match } from 'ts-pattern';
 
+import { useDisclosure } from '~/hooks/use-disclosure';
+
 import * as Avatar from '~/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuItemIndicator,
+  DropdownMenuLabel,
+  DropdownMenuPositioner,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
-  DropdownMenuPositioner,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 import {
@@ -35,8 +37,6 @@ import {
   useSidebar,
 } from '~/components/ui/sidebar';
 import { themes } from '~/components/ui/theme-switcher';
-
-import { useDisclosure } from '~/hooks/use-disclosure';
 
 import { authClient } from '~/features/auth/client';
 import { ConfirmSignOut } from '~/features/auth/confirm-signout';
