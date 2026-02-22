@@ -21,6 +21,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuItemIndicator,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
@@ -186,6 +187,7 @@ export function NavUser() {
                       ))
                       .exhaustive()}
                     {t(`common:themes.values.${item}`)}
+                    <DropdownMenuItemIndicator />
                   </DropdownMenuRadioItem>
                 ))}
               </DropdownMenuRadioGroup>
