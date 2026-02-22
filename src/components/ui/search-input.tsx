@@ -98,7 +98,9 @@ export const SearchInput = ({
       );
     return (
       <SearchIcon
-        className={cx(disabled ? css({ opacity: '0.3' }) : undefined)}
+        className={
+          (cx(disabled ? css({ opacity: '0.3' }) : undefined), css({ mx: 3 }))
+        }
       />
     );
   };

@@ -21,7 +21,7 @@ import { BuildInfoVersion } from '~/features/build-info/build-info-version';
 import buildInfo from './build-info.gen.json';
 
 export const BuildInfoDrawer = (props: {
-  children?: ReactElement;
+  children?: ReactElement<{ onClick: () => void }>;
   open?: boolean;
   onClose?: () => void;
 }) => {
@@ -33,7 +33,6 @@ export const BuildInfoDrawer = (props: {
   const isOpen = isControlled ? props.open : internal.isOpen;
   const close = isControlled ? (props.onClose ?? (() => {})) : internal.close;
 
-  // eslint-disable-next-line @eslint-react/no-clone-element
   const trigger =
     props.children && !isControlled
       ? cloneElement(props.children, { onClick: internal.open })
