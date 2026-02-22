@@ -1,6 +1,5 @@
 import { useRouter } from '@tanstack/react-router';
 import { ReactNode } from 'react';
-
 import { css } from 'styled-system/css';
 
 import { PageError } from '~/components/errors/page-error';

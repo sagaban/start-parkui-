@@ -7,15 +7,15 @@ import {
 } from 'react-hook-form';
 
 import {
-  FormFieldControllerContext,
-  type NonGenericFormFieldControllerContextValue,
-} from './context';
-
-import {
   type FieldComponentProps,
   fieldComponents,
   type FieldType,
 } from '~/components/form/_fields';
+
+import {
+  FormFieldControllerContext,
+  type NonGenericFormFieldControllerContextValue,
+} from './context';
 
 export function FormFieldController<
   TFieldValues extends FieldValues = FieldValues,

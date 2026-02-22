@@ -1,6 +1,6 @@
 'use client';
 import { ark } from '@ark-ui/react/factory';
-import { type ComponentProps, forwardRef, type ReactNode } from 'react';
+import { type ComponentProps, type ReactNode } from 'react';
 import { createStyleContext } from 'styled-system/jsx';
 import { inputGroup } from 'styled-system/recipes';
 

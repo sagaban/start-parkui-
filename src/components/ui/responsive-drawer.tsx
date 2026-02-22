@@ -1,9 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 
+import { useIsMobile } from '~/hooks/use-mobile';
+
 import * as Dialog from './dialog';
 import * as Drawer from './drawer';
-
-import { useIsMobile } from '~/hooks/use-mobile';
 
 const BREAKPOINT = 640;
 

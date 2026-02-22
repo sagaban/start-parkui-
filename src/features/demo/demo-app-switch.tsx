@@ -1,7 +1,6 @@
 import { Link, useMatchRoute } from '@tanstack/react-router';
 import { ArrowRightIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-
 import { css, cx } from 'styled-system/css';
 
 import { Badge } from '~/components/ui/badge';

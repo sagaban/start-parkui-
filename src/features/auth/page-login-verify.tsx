@@ -3,7 +3,6 @@ import { ArrowLeftIcon } from 'lucide-react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-
 import { css } from 'styled-system/css';
 
 import {

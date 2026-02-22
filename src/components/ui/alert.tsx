@@ -1,7 +1,7 @@
 'use client';
 import { ark } from '@ark-ui/react/factory';
 import { InfoIcon } from 'lucide-react';
-import { type ComponentProps, forwardRef } from 'react';
+import { type ComponentProps } from 'react';
 import { createStyleContext } from 'styled-system/jsx';
 import { alert } from 'styled-system/recipes';
 

@@ -1,7 +1,7 @@
 'use client';
 import { Avatar } from '@ark-ui/react/avatar';
 import { UserIcon } from 'lucide-react';
-import { type ComponentProps, forwardRef } from 'react';
+import { type ComponentProps } from 'react';
 import { createStyleContext } from 'styled-system/jsx';
 import { avatar } from 'styled-system/recipes';
 
@@ -35,8 +35,14 @@ export const Fallback = function Fallback({
 }: FallbackProps & { ref?: React.RefObject<HTMLDivElement | null> }) {
   const { name, children, asChild, ...rest } = props;
 
-  const fallbackContent =
-    children || asChild ? children : name ? getInitials(name) : <UserIcon />;
+  let fallbackContent: React.ReactNode;
+  if (children || asChild) {
+    fallbackContent = children;
+  } else if (name) {
+    fallbackContent = getInitials(name);
+  } else {
+    fallbackContent = <UserIcon />;
+  }
 
   return (
     <StyledFallback ref={ref} {...rest}>

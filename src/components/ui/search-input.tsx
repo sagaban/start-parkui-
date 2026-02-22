@@ -9,11 +9,12 @@ import React, {
 import { useTranslation } from 'react-i18next';
 import { css, cx } from 'styled-system/css';
 
+import { useValueHasChanged } from '~/hooks/use-value-has-changed';
+
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { InputGroup } from '~/components/ui/input-group';
 import { Spinner } from '~/components/ui/spinner';
-import { useValueHasChanged } from '~/hooks/use-value-has-changed';
 
 type CustomProps = {
   value?: string;

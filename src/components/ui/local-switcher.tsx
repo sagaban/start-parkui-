@@ -11,9 +11,9 @@ import { useTranslation } from 'react-i18next';
 import { css } from 'styled-system/css';
 import { Box, Flex, VisuallyHidden } from 'styled-system/jsx';
 
-import { Button } from './button';
-
 import { AVAILABLE_LANGUAGES, type LanguageKey } from '~/lib/i18n/constants';
+
+import { Button } from './button';
 
 const menuContentClass = css({
   minW: '8rem',

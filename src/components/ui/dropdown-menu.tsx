@@ -1,21 +1,20 @@
 // Re-export Menu as DropdownMenu for compatibility
+export type { RootProps as DropdownMenuProps } from '~/components/ui/menu';
 export {
   Root as DropdownMenu,
-  Trigger as DropdownMenuTrigger,
-  Content as DropdownMenuContent,
-  Item as DropdownMenuItem,
-  ItemGroup as DropdownMenuGroup,
-  ItemGroupLabel as DropdownMenuLabel,
-  Separator as DropdownMenuSeparator,
-  RadioItemGroup as DropdownMenuRadioGroup,
-  RadioItem as DropdownMenuRadioItem,
-  CheckboxItem as DropdownMenuCheckboxItem,
-  ItemIndicator as DropdownMenuItemIndicator,
-  Positioner as DropdownMenuPositioner,
   Arrow as DropdownMenuArrow,
   ArrowTip as DropdownMenuArrowTip,
-  TriggerItem as DropdownMenuSubTrigger,
+  CheckboxItem as DropdownMenuCheckboxItem,
+  Content as DropdownMenuContent,
   Context as DropdownMenuContext,
+  ItemGroup as DropdownMenuGroup,
+  Item as DropdownMenuItem,
+  ItemIndicator as DropdownMenuItemIndicator,
+  ItemGroupLabel as DropdownMenuLabel,
+  Positioner as DropdownMenuPositioner,
+  RadioItemGroup as DropdownMenuRadioGroup,
+  RadioItem as DropdownMenuRadioItem,
+  Separator as DropdownMenuSeparator,
+  TriggerItem as DropdownMenuSubTrigger,
+  Trigger as DropdownMenuTrigger,
 } from '~/components/ui/menu';
-
-export type { RootProps as DropdownMenuProps } from '~/components/ui/menu';

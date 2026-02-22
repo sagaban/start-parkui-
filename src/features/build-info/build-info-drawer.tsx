@@ -1,7 +1,6 @@
 import { CheckCircle2Icon, CopyIcon } from 'lucide-react';
 import { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
-
 import { css } from 'styled-system/css';
 
 import { useClipboard } from '~/hooks/use-clipboard';

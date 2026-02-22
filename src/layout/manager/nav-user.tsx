@@ -11,9 +11,8 @@ import {
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { useTranslation } from 'react-i18next';
-import { match } from 'ts-pattern';
-
 import { css } from 'styled-system/css';
+import { match } from 'ts-pattern';
 
 import * as Avatar from '~/components/ui/avatar';
 import {

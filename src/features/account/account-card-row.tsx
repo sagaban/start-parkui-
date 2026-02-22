@@ -1,5 +1,4 @@
 import { ReactNode } from 'react';
-
 import { css, cx } from 'styled-system/css';
 
 export const AccountCardRow = (props: {

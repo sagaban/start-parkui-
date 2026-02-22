@@ -3,7 +3,7 @@ import {
   Checkbox as ArkCheckbox,
   useCheckboxContext,
 } from '@ark-ui/react/checkbox';
-import { type ComponentProps, forwardRef } from 'react';
+import { type ComponentProps } from 'react';
 import { createStyleContext, styled } from 'styled-system/jsx';
 import { checkbox } from 'styled-system/recipes';
 import type { HTMLStyledProps } from 'styled-system/types';
@@ -31,6 +31,15 @@ export const Indicator = function Indicator({
 }: HTMLStyledProps<'svg'> & { ref?: React.RefObject<SVGSVGElement | null> }) {
   const { indeterminate, checked } = useCheckboxContext();
 
+  let checkPath: React.ReactNode;
+  if (indeterminate) {
+    checkPath = <path d="M5 12h14" />;
+  } else if (checked) {
+    checkPath = <path d="M20 6 9 17l-5-5" />;
+  } else {
+    checkPath = null;
+  }
+
   return (
     <ArkCheckbox.Indicator indeterminate={indeterminate} asChild>
       <styled.svg
@@ -44,11 +53,7 @@ export const Indicator = function Indicator({
         {...props}
       >
         <title>Checkmark</title>
-        {indeterminate ? (
-          <path d="M5 12h14" />
-        ) : checked ? (
-          <path d="M20 6 9 17l-5-5" />
-        ) : null}
+        {checkPath}
       </styled.svg>
     </ArkCheckbox.Indicator>
   );

@@ -2,7 +2,6 @@
 import { Combobox, useComboboxItemContext } from '@ark-ui/react/combobox';
 import { ark } from '@ark-ui/react/factory';
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from 'lucide-react';
-import { forwardRef } from 'react';
 import { createStyleContext, type HTMLStyledProps } from 'styled-system/jsx';
 import { combobox, type ComboboxVariantProps } from 'styled-system/recipes';
 

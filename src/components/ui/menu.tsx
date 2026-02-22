@@ -1,7 +1,7 @@
 'use client';
 import { Menu, useMenuItemContext } from '@ark-ui/react/menu';
 import { CheckIcon, ChevronDownIcon } from 'lucide-react';
-import { type ComponentProps, forwardRef } from 'react';
+import { type ComponentProps } from 'react';
 import { createStyleContext, type HTMLStyledProps } from 'styled-system/jsx';
 import { menu } from 'styled-system/recipes';
 

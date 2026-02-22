@@ -4,6 +4,9 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { css, cva } from 'styled-system/css';
 
+import { cn } from '~/lib/utils/cn';
+import { useIsMobile } from '~/hooks/use-mobile';
+
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Separator } from '~/components/ui/separator';
@@ -17,8 +20,6 @@ import {
 import { Skeleton } from '~/components/ui/skeleton';
 import { Slot } from '~/components/ui/slot';
 import { Tooltip } from '~/components/ui/tooltip';
-import { useIsMobile } from '~/hooks/use-mobile';
-import { cn } from '~/lib/utils/cn';
 
 const SIDEBAR_BREAKPOINT = 768;
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
@@ -896,16 +897,20 @@ function SidebarMenuButton({
   }
 
   const showTooltip = state === 'collapsed' && !isMobile;
-  const tooltipContent =
-    typeof tooltip === 'string'
-      ? tooltip
-      : React.isValidElement(tooltip)
-        ? tooltip
-        : typeof tooltip === 'object' &&
-            tooltip !== null &&
-            'children' in tooltip
-          ? (tooltip as { children: React.ReactNode }).children
-          : tooltip;
+  let tooltipContent: React.ReactNode;
+  if (typeof tooltip === 'string') {
+    tooltipContent = tooltip;
+  } else if (React.isValidElement(tooltip)) {
+    tooltipContent = tooltip;
+  } else if (
+    typeof tooltip === 'object' &&
+    tooltip !== null &&
+    'children' in tooltip
+  ) {
+    tooltipContent = (tooltip as { children: React.ReactNode }).children;
+  } else {
+    tooltipContent = tooltip;
+  }
 
   return (
     <Tooltip

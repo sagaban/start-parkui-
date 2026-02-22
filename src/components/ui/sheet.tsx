@@ -4,8 +4,9 @@ import { XIcon } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 import { css } from 'styled-system/css';
 
-import * as Drawer from '~/components/ui/drawer';
 import { cn } from '~/lib/utils/cn';
+
+import * as Drawer from '~/components/ui/drawer';
 
 const contentBaseClass = css({
   display: 'flex',

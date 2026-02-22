@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-
 import { css, cx } from 'styled-system/css';
 
 import { envClient } from '~/env/client';

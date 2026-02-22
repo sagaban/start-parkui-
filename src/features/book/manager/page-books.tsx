@@ -3,6 +3,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { Link, useRouter } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { css } from 'styled-system/css';
 
 import { orpc } from '~/lib/orpc/client';
 
@@ -20,8 +21,6 @@ import {
 import { ResponsiveIconButtonLink } from '~/components/ui/responsive-icon-button-link';
 import { SearchButton } from '~/components/ui/search-button';
 import { SearchInput } from '~/components/ui/search-input';
-
-import { css } from 'styled-system/css';
 
 import { BookCover } from '~/features/book/book-cover';
 import {

@@ -2,10 +2,11 @@ import type { ComponentProps, ReactElement, ReactNode } from 'react';
 import { css } from 'styled-system/css';
 import { match } from 'ts-pattern';
 
+import { cloneAsChild } from '~/lib/clone-as-child';
+import { useIsMobile } from '~/hooks/use-mobile';
+
 import { Button } from '~/components/ui/button';
 import { Span } from '~/components/ui/span';
-import { useIsMobile } from '~/hooks/use-mobile';
-import { cloneAsChild } from '~/lib/clone-as-child';
 
 const srOnlyClass = css({ srOnly: true });
 

@@ -1,5 +1,4 @@
 import type { SVGProps } from 'react';
-
 import { css, cx } from 'styled-system/css';
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
