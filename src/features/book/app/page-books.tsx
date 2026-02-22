@@ -52,9 +52,9 @@ export const PageBooks = () => {
             <div
               className={css({
                 display: 'grid',
-                gridTemplateColumns: '2',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                 gap: '4',
-                sm: { gridTemplateColumns: '4' },
+                sm: { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
               })}
             >
               {Array.from({ length: 8 }).map((_, index) => (
@@ -92,9 +92,9 @@ export const PageBooks = () => {
               <div
                 className={css({
                   display: 'grid',
-                  gridTemplateColumns: '2',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
                   gap: '4',
-                  sm: { gridTemplateColumns: '4' },
+                  sm: { gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' },
                 })}
               >
                 {items.map((item) => (

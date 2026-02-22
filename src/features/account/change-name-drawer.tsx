@@ -87,7 +87,7 @@ export const ChangeNameDrawer = (props: { children: ReactElement }) => {
               {t('account:changeNameDrawer.description')}
             </ResponsiveDrawerDescription>
           </ResponsiveDrawerHeader>
-          <ResponsiveDrawerBody>
+          <ResponsiveDrawerBody className={css({ alignItems: 'stretch' })}>
             <FormField>
               <FormFieldLabel className={css({ srOnly: true })}>
                 {t('account:changeNameDrawer.label')}

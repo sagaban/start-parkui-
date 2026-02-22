@@ -39,6 +39,7 @@ export const AccountCardRow = (props: {
           minW: '0',
           flex: '1',
           flexDirection: 'column',
+          alignItems: 'flex-start',
         })}
       >
         {props.children}

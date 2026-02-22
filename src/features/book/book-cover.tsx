@@ -90,7 +90,7 @@ export const BookCover = (props: {
           borderRadius: 'full',
           bg: 'rgba(255,255,255,0.4)',
           backgroundBlendMode: 'screen',
-          blur: 'xl',
+          filter: 'blur(24px)',
         })}
       />
       <div
@@ -104,7 +104,7 @@ export const BookCover = (props: {
           borderRadius: 'full',
           bg: 'rgba(0,0,0,0.4)',
           backgroundBlendMode: 'screen',
-          blur: 'xl',
+          filter: 'blur(24px)',
         })}
       />
       {!!props.book.coverId && (

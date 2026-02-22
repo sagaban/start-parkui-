@@ -17,7 +17,14 @@ export const UserCard = () => {
   const session = authClient.useSession();
   return (
     <Card.Root className={css({ gap: '0', p: '0' })}>
-      <Card.Header className={css({ columnGap: '0', py: '4' })}>
+      <Card.Header
+        className={css({
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          py: '4',
+        })}
+      >
         <div
           className={css({
             display: 'flex',
