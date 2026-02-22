@@ -1,4 +1,4 @@
-import { db } from '@/server/db';
+import { db } from '~/server/db';
 
 import { createBooks } from './book';
 import { createUsers } from './user';

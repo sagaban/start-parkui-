@@ -1,8 +1,9 @@
 import { ReactNode, useLayoutEffect } from 'react';
+import { css } from 'styled-system/css';
 import { create } from 'zustand';
 
-import { MainNavDesktop } from '@/layout/app/main-nav-desktop';
-import { MainNavMobile } from '@/layout/app/main-nav-mobile';
+import { MainNavDesktop } from '~/layout/app/main-nav-desktop';
+import { MainNavMobile } from '~/layout/app/main-nav-mobile';
 
 export const Layout = (props: { children?: ReactNode }) => {
   const showMainNavDesktop = useShouldShowNavStore(
@@ -10,9 +11,16 @@ export const Layout = (props: { children?: ReactNode }) => {
   );
   const showMainNavMobile = useShouldShowNavStore((s) => s.mode === 'all');
   return (
-    <div className="flex flex-1 flex-col" data-testid="layout-app">
+    <div
+      className={css({ display: 'flex', flex: '1', flexDirection: 'column' })}
+      data-testid="layout-app"
+    >
       {showMainNavDesktop && <MainNavDesktop />}
-      <div className="flex flex-1 flex-col">{props.children}</div>
+      <div
+        className={css({ display: 'flex', flex: '1', flexDirection: 'column' })}
+      >
+        {props.children}
+      </div>
       {showMainNavMobile && <MainNavMobile />}
     </div>
   );

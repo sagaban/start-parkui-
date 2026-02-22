@@ -1,9 +1,9 @@
 import { Body, Head, Html, Preview } from '@react-email/components';
 import { ReactNode } from 'react';
 
-import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
+import { AVAILABLE_LANGUAGES } from '~/lib/i18n/constants';
 
-import { styles } from '@/emails/styles';
+import { styles } from '~/emails/styles';
 
 export const EmailLayout = ({
   preview,

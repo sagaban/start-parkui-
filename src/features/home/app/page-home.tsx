@@ -1,22 +1,31 @@
-import { Logo } from '@/components/brand/logo';
+import { css } from 'styled-system/css';
 
-import { DemoAppSwitch } from '@/features/demo/demo-app-switch';
-import { DemoMarketingBento } from '@/features/demo/demo-marketing-bento';
-import { DemoWelcome } from '@/features/demo/demo-welcome';
+import { Logo } from '~/components/brand/logo';
+
+import { DemoAppSwitch } from '~/features/demo/demo-app-switch';
+import { DemoMarketingBento } from '~/features/demo/demo-marketing-bento';
+import { DemoWelcome } from '~/features/demo/demo-welcome';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
-} from '@/layout/app/page-layout';
+} from '~/layout/app/page-layout';
 
 export const PageHome = () => {
   return (
     <PageLayout>
-      <PageLayoutTopBar className="md:hidden">
-        <Logo className="mx-auto w-24" />
+      <PageLayoutTopBar className={css({ md: { display: 'none' } })}>
+        <Logo className={css({ mx: 'auto', w: '24' })} />
       </PageLayoutTopBar>
       <PageLayoutContent>
-        <div className="flex flex-1 flex-col gap-4">
+        <div
+          className={css({
+            display: 'flex',
+            flex: '1',
+            flexDirection: 'column',
+            gap: '4',
+          })}
+        >
           <DemoWelcome />
           <DemoAppSwitch />
           <DemoMarketingBento />

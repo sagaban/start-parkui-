@@ -1,12 +1,15 @@
-import { CheckboxGroup as CheckboxGroupPrimitive } from '@base-ui/react/checkbox-group';
+import type { ComponentProps } from 'react';
+import { css, cx } from 'styled-system/css';
 
-import { cn } from '@/lib/tailwind/utils';
-
-type CheckboxGroupProps = CheckboxGroupPrimitive.Props;
+type CheckboxGroupProps = ComponentProps<'div'>;
 export function CheckboxGroup({ className, ...props }: CheckboxGroupProps) {
   return (
-    <CheckboxGroupPrimitive
-      className={cn('flex flex-col gap-2', className)}
+    <div
+      role="group"
+      className={cx(
+        css({ display: 'flex', flexDirection: 'column', gap: '2' }),
+        className
+      )}
       {...props}
     />
   );

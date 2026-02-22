@@ -7,7 +7,7 @@ import {
   IconHouseFill,
   IconUserCircleDuotone,
   IconUserCircleFill,
-} from '@/components/icons/generated';
+} from '~/components/icons/generated';
 
 export const MAIN_NAV_LINKS = linkOptions([
   {

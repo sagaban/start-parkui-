@@ -6,7 +6,6 @@ import { defineConfig } from 'eslint/config';
 import reactHooks from 'eslint-plugin-react-hooks';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import sonarjs from 'eslint-plugin-sonarjs';
-import * as storybook from 'eslint-plugin-storybook';
 import unicorn from 'eslint-plugin-unicorn';
 import tslint from 'typescript-eslint';
 
@@ -15,7 +14,6 @@ export default defineConfig(
   tslint.configs.recommended,
   // @ts-expect-error Type error with latest version of eslint-plugin-sonarjs
   sonarjs.configs.recommended,
-  ...storybook.configs['flat/recommended'],
   ...tanstackRouter.configs['flat/recommended'],
   ...tanstackQuery.configs['flat/recommended'],
   react.configs['recommended-typescript'],
@@ -81,7 +79,7 @@ export default defineConfig(
     },
   },
   {
-    files: ['**/*.stories.tsx', './src/locales/**/*'],
+    files: ['./src/locales/**/*'],
     rules: {
       'import/no-anonymous-default-export': 'off',
     },
@@ -101,15 +99,15 @@ export default defineConfig(
             // {s}css files
             ['^.+\\.s?css$'],
             // Lib and hooks
-            ['^@/lib', '^@/hooks'],
+            ['^~/lib', '^~/hooks'],
             // static data
-            ['^@/data'],
+            ['^~/data'],
             // components
-            ['^@/components', '^@/container'],
+            ['^~/components', '^~/container'],
             // zustand store
-            ['^@/store'],
+            ['^~/store'],
             // Other imports
-            ['^@/'],
+            ['^~/'],
             // relative paths up until 3 level
             [
               '^\\./?$',
@@ -121,7 +119,7 @@ export default defineConfig(
               '^\\.\\./\\.\\./\\.\\./?$',
               '^\\.\\./\\.\\./\\.\\.(?!/?$)',
             ],
-            ['^@/types'],
+            ['^~/types'],
             // other that didnt fit in
             ['^'],
           ],

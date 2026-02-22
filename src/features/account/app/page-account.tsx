@@ -1,16 +1,18 @@
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '@/components/ui/button';
+import { css } from 'styled-system/css';
 
-import { DisplayPreferences } from '@/features/account/display-preferences';
-import { UserCard } from '@/features/account/user-card';
-import { BuildInfoDrawer } from '@/features/build-info/build-info-drawer';
-import { BuildInfoVersion } from '@/features/build-info/build-info-version';
+import { Button } from '~/components/ui/button';
+
+import { DisplayPreferences } from '~/features/account/display-preferences';
+import { UserCard } from '~/features/account/user-card';
+import { BuildInfoDrawer } from '~/features/build-info/build-info-drawer';
+import { BuildInfoVersion } from '~/features/build-info/build-info-version';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
-} from '@/layout/app/page-layout';
+} from '~/layout/app/page-layout';
 
 export const PageAccount = () => {
   const { t } = useTranslation(['account']);
@@ -18,16 +20,32 @@ export const PageAccount = () => {
   return (
     <PageLayout>
       <PageLayoutTopBar>
-        <h1 className="text-base font-medium md:text-sm">
+        <h1
+          className={css({
+            textStyle: 'base',
+            fontWeight: 'medium',
+            md: { textStyle: 'sm' },
+          })}
+        >
           {t('account:title')}
         </h1>
       </PageLayoutTopBar>
       <PageLayoutContent>
-        <div className="flex flex-col gap-4">
+        <div
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4',
+          })}
+        >
           <UserCard />
           <DisplayPreferences />
           <BuildInfoDrawer>
-            <Button variant="ghost" size="xs" className="opacity-60">
+            <Button
+              variant="plain"
+              size="xs"
+              className={css({ opacity: '0.6' })}
+            >
               <BuildInfoVersion />
             </Button>
           </BuildInfoDrawer>

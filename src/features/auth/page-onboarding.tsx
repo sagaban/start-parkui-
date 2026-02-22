@@ -5,21 +5,23 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { orpc } from '@/lib/orpc/client';
+import { css } from 'styled-system/css';
+
+import { orpc } from '~/lib/orpc/client';
 
 import {
   Form,
   FormField,
   FormFieldController,
   FormFieldLabel,
-} from '@/components/form';
-import { Button } from '@/components/ui/button';
+} from '~/components/form';
+import { Button } from '~/components/ui/button';
 
-import { authClient } from '@/features/auth/client';
-import { ConfirmSignOut } from '@/features/auth/confirm-signout';
-import { LayoutLogin } from '@/features/auth/layout-login';
-import { useMascot } from '@/features/auth/mascot';
-import { zFormFieldsOnboarding } from '@/features/auth/schema';
+import { authClient } from '~/features/auth/client';
+import { ConfirmSignOut } from '~/features/auth/confirm-signout';
+import { LayoutLogin } from '~/features/auth/layout-login';
+import { useMascot } from '~/features/auth/mascot';
+import { zFormFieldsOnboarding } from '~/features/auth/schema';
 
 export const PageOnboarding = () => {
   const { t } = useTranslation(['auth']);
@@ -53,14 +55,34 @@ export const PageOnboarding = () => {
   return (
     <LayoutLogin
       footer={
-        <div className="flex flex-col items-center justify-center text-center">
-          <p className="pt-8 text-xs text-balance break-words text-muted-foreground">
+        <div
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            textAlign: 'center',
+          })}
+        >
+          <p
+            className={css({
+              pt: '8',
+              textStyle: 'xs',
+              textWrap: 'balance',
+              wordBreak: 'break-word',
+              color: 'fg.muted',
+            })}
+          >
             {t('auth:pageOnboarding.loggedWith', {
               email: session.data?.user.email,
             })}
           </p>
           <ConfirmSignOut>
-            <Button size="xs" variant="link" className="opacity-80">
+            <Button
+              size="xs"
+              variant="plain"
+              className={css({ opacity: '0.8' })}
+            >
               <LogOutIcon />
               {t('auth:signOut.action')}
             </Button>
@@ -73,13 +95,37 @@ export const PageOnboarding = () => {
         onSubmit={(values) => {
           submitOnboarding.mutate(values);
         }}
-        className="flex flex-col gap-4 pb-12"
+        className={css({
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '4',
+          pb: '12',
+        })}
       >
-        <div className="flex flex-col gap-1">
-          <h1 className="text-lg font-bold text-balance">
+        <div
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1',
+          })}
+        >
+          <h1
+            className={css({
+              textStyle: 'lg',
+              fontWeight: 'bold',
+              textWrap: 'balance',
+            })}
+          >
             {t('auth:pageOnboarding.title')}
           </h1>
-          <p className="text-sm text-balance break-words text-muted-foreground">
+          <p
+            className={css({
+              textStyle: 'sm',
+              textWrap: 'balance',
+              wordBreak: 'break-word',
+              color: 'fg.muted',
+            })}
+          >
             {t('auth:pageOnboarding.description')}
           </p>
         </div>

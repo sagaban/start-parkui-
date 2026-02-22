@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { envClient } from '@/env/client';
-import { publicProcedure } from '@/server/orpc';
+import { envClient } from '~/env/client';
+import { publicProcedure } from '~/server/orpc';
 
 const tags = ['config'];
 

@@ -1,10 +1,11 @@
 import { Activity, ReactNode } from 'react';
+import { css } from 'styled-system/css';
 
-import { PageError } from '@/components/errors/page-error';
-import { Spinner } from '@/components/ui/spinner';
+import { PageError } from '~/components/errors/page-error';
+import { Spinner } from '~/components/ui/spinner';
 
-import { authClient } from '@/features/auth/client';
-import { useRedirectAfterLogin } from '@/features/auth/utils';
+import { authClient } from '~/features/auth/client';
+import { useRedirectAfterLogin } from '~/features/auth/utils';
 
 export const GuardPublicOnly = ({ children }: { children?: ReactNode }) => {
   const session = authClient.useSession();
@@ -16,7 +17,18 @@ export const GuardPublicOnly = ({ children }: { children?: ReactNode }) => {
 
   return (
     <>
-      {session.isPending && <Spinner full />}
+      {session.isPending && (
+        <div
+          className={css({
+            display: 'flex',
+            flex: '1',
+            alignItems: 'center',
+            justifyContent: 'center',
+          })}
+        >
+          <Spinner />
+        </div>
+      )}
       <Activity mode={session.isPending ? 'hidden' : 'visible'}>
         {children}
       </Activity>

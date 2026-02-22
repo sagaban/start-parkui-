@@ -1,6 +1,6 @@
 import { CSSProperties } from 'react';
 
-import { theme } from '@/emails/theme';
+import { theme } from '~/emails/theme';
 
 export const styles = {
   main: {

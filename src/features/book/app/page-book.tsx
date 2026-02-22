@@ -4,22 +4,24 @@ import { useQuery } from '@tanstack/react-query';
 import { AlertCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { orpc } from '@/lib/orpc/client';
+import { orpc } from '~/lib/orpc/client';
 
-import { BackButton } from '@/components/back-button';
-import { PageError } from '@/components/errors/page-error';
-import { Card, CardContent } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Spinner } from '@/components/ui/spinner';
+import { BackButton } from '~/components/back-button';
+import { PageError } from '~/components/errors/page-error';
+import * as Card from '~/components/ui/card';
+import { Separator } from '~/components/ui/separator';
+import { Skeleton } from '~/components/ui/skeleton';
+import { Spinner } from '~/components/ui/spinner';
 
-import { BookCover } from '@/features/book/book-cover';
+import { css } from 'styled-system/css';
+
+import { BookCover } from '~/features/book/book-cover';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/app/page-layout';
+} from '~/layout/app/page-layout';
 
 export const PageBook = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['book']);
@@ -43,19 +45,25 @@ export const PageBook = (props: { params: { id: string } }) => {
     <PageLayout>
       <PageLayoutTopBar
         startActions={
-          <div className="flex items-center gap-3">
-            <div className="-mx-1">
+          <div
+            className={css({ display: 'flex', alignItems: 'center', gap: '3' })}
+          >
+            <div className={css({ mx: '-1' })}>
               <BackButton />
             </div>
-            <Separator orientation="vertical" className="h-4" />
+            <Separator orientation="vertical" className={css({ h: '4' })} />
           </div>
         }
       >
         <PageLayoutTopBarTitle>
           {ui
-            .match('pending', () => <Skeleton className="h-4 w-48" />)
+            .match('pending', () => (
+              <Skeleton className={css({ h: '4', w: '48' })} />
+            ))
             .match(['not-found', 'error'], () => (
-              <AlertCircleIcon className="size-4 text-muted-foreground" />
+              <AlertCircleIcon
+                className={css({ w: '4', h: '4', color: 'fg.muted' })}
+              />
             ))
             .match('default', ({ book }) => <>{book.title}</>)
             .exhaustive()}
@@ -63,46 +71,115 @@ export const PageBook = (props: { params: { id: string } }) => {
       </PageLayoutTopBar>
       <PageLayoutContent>
         {ui
-          .match('pending', () => <Spinner full />)
+          .match('pending', () => (
+            <div
+              className={css({
+                display: 'flex',
+                flex: '1',
+                alignItems: 'center',
+                justifyContent: 'center',
+              })}
+            >
+              <Spinner />
+            </div>
+          ))
           .match('not-found', () => <PageError type="404" />)
           .match('error', () => <PageError type="unknown-server-error" />)
           .match('default', ({ book }) => (
-            <div className="flex flex-col gap-8 xs:flex-row">
-              <div className="flex-2">
-                <Card className="py-1">
-                  <CardContent>
-                    <dl className="flex flex-col divide-y text-sm">
-                      <div className="flex gap-4 py-3">
-                        <dt className="w-24 flex-none font-medium text-muted-foreground">
+            <div
+              className={css({
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8',
+                sm: { flexDirection: 'row' },
+              })}
+            >
+              <div className={css({ flex: '2' })}>
+                <Card.Root className={css({ py: '1' })}>
+                  <Card.Body>
+                    <dl
+                      className={css({
+                        display: 'flex',
+                        flexDirection: 'column',
+                        divideY: '1px',
+                        textStyle: 'sm',
+                      })}
+                    >
+                      <div
+                        className={css({ display: 'flex', gap: '4', py: '3' })}
+                      >
+                        <dt
+                          className={css({
+                            w: '24',
+                            flex: 'none',
+                            fontWeight: 'medium',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {t('book:common.title.label')}
                         </dt>
-                        <dd className="flex-1">{book.title}</dd>
+                        <dd className={css({ flex: '1' })}>{book.title}</dd>
                       </div>
-                      <div className="flex gap-4 py-3">
-                        <dt className="w-24 flex-none font-medium text-muted-foreground">
+                      <div
+                        className={css({ display: 'flex', gap: '4', py: '3' })}
+                      >
+                        <dt
+                          className={css({
+                            w: '24',
+                            flex: 'none',
+                            fontWeight: 'medium',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {t('book:common.author.label')}
                         </dt>
-                        <dd className="flex-1">{book.author}</dd>
+                        <dd className={css({ flex: '1' })}>{book.author}</dd>
                       </div>
-                      <div className="flex gap-4 py-3">
-                        <dt className="w-24 flex-none font-medium text-muted-foreground">
+                      <div
+                        className={css({ display: 'flex', gap: '4', py: '3' })}
+                      >
+                        <dt
+                          className={css({
+                            w: '24',
+                            flex: 'none',
+                            fontWeight: 'medium',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {t('book:common.genre.label')}
                         </dt>
-                        <dd className="flex-1">{book.genre?.name}</dd>
+                        <dd className={css({ flex: '1' })}>
+                          {book.genre?.name}
+                        </dd>
                       </div>
-                      <div className="flex gap-4 py-3">
-                        <dt className="w-24 flex-none font-medium text-muted-foreground">
+                      <div
+                        className={css({ display: 'flex', gap: '4', py: '3' })}
+                      >
+                        <dt
+                          className={css({
+                            w: '24',
+                            flex: 'none',
+                            fontWeight: 'medium',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {t('book:common.publisher.label')}
                         </dt>
-                        <dd className="flex-1">{book.publisher}</dd>
+                        <dd className={css({ flex: '1' })}>{book.publisher}</dd>
                       </div>
                     </dl>
-                  </CardContent>
-                </Card>
+                  </Card.Body>
+                </Card.Root>
               </div>
               <div
                 aria-hidden
-                className="mx-auto w-full max-w-64 min-w-48 flex-1"
+                className={css({
+                  mx: 'auto',
+                  w: 'full',
+                  maxW: '64',
+                  minW: '48',
+                  flex: '1',
+                })}
               >
                 <BookCover book={book} />
               </div>

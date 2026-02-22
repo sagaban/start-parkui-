@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { json } from '@tanstack/react-start';
 
-import { envClient } from '@/env/client';
-import { auth } from '@/server/auth';
+import { envClient } from '~/env/client';
+import { auth } from '~/server/auth';
 
 export const Route = createFileRoute('/api/openapi/auth/schema')({
   server: {

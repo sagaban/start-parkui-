@@ -1,20 +1,24 @@
-import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
+import { css, cx } from 'styled-system/css';
 
-import { cn } from '@/lib/tailwind/utils';
-
-const labelVariants = cva(
-  'flex items-baseline gap-1.5 text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-50'
-);
-
-function Label({
-  className,
-  ...props
-}: React.ComponentProps<'label'> & VariantProps<typeof labelVariants>) {
+function Label({ className, ...props }: React.ComponentProps<'label'>) {
   return (
     <label
       data-slot="label"
-      className={cn(labelVariants(), className)}
+      className={cx(
+        css({
+          display: 'flex',
+          alignItems: 'baseline',
+          gap: '1.5',
+          textStyle: 'sm',
+          fontWeight: 'medium',
+          _peerDisabled: {
+            cursor: 'not-allowed',
+            opacity: '0.5',
+          },
+        }),
+        className
+      )}
       {...props}
     />
   );

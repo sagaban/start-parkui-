@@ -1,9 +1,9 @@
 import { t } from 'i18next';
 import { z } from 'zod';
 
-import { zu } from '@/lib/zod/zod-utils';
+import { zu } from '~/lib/zod/zod-utils';
 
-import { zGenre } from '@/features/genre/schema';
+import { zGenre } from '~/features/genre/schema';
 
 export type Book = z.infer<ReturnType<typeof zBook>>;
 

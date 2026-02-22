@@ -1,78 +1,103 @@
 import { LogOutIcon, PenLineIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardAction, CardHeader, CardTitle } from '@/components/ui/card';
+import { css } from 'styled-system/css';
 
-import { AccountCardRow } from '@/features/account/account-card-row';
-import { ChangeNameDrawer } from '@/features/account/change-name-drawer';
-import { authClient } from '@/features/auth/client';
-import { ConfirmSignOut } from '@/features/auth/confirm-signout';
+import * as Avatar from '~/components/ui/avatar';
+import { Badge } from '~/components/ui/badge';
+import { Button } from '~/components/ui/button';
+import * as Card from '~/components/ui/card';
+
+import { AccountCardRow } from '~/features/account/account-card-row';
+import { ChangeNameDrawer } from '~/features/account/change-name-drawer';
+import { authClient } from '~/features/auth/client';
+import { ConfirmSignOut } from '~/features/auth/confirm-signout';
 
 export const UserCard = () => {
   const { t } = useTranslation(['auth', 'account']);
   const session = authClient.useSession();
   return (
-    <Card className="gap-0 p-0">
-      <CardHeader className="gap-y-0 py-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <Avatar>
-            <AvatarImage
+    <Card.Root className={css({ gap: '0', p: '0' })}>
+      <Card.Header className={css({ columnGap: '0', py: '4' })}>
+        <div
+          className={css({
+            display: 'flex',
+            minW: '0',
+            alignItems: 'center',
+            gap: '3',
+          })}
+        >
+          <Avatar.Root>
+            <Avatar.Image
               src={session.data?.user.image ?? undefined}
               alt={session.data?.user.name ?? ''}
             />
-            <AvatarFallback
-              variant="boring"
-              name={session.data?.user.name ?? ''}
-            />
-          </Avatar>
-          <div className="flex min-w-0 flex-col gap-0.5">
-            <CardTitle className="truncate">
+            <Avatar.Fallback name={session.data?.user.name ?? ''} />
+          </Avatar.Root>
+          <div
+            className={css({
+              display: 'flex',
+              minW: '0',
+              flexDirection: 'column',
+              gap: '0.5',
+            })}
+          >
+            <Card.Title className={css({ truncate: true })}>
               {session.data?.user.name || session.data?.user.email || (
-                <span className="text-xs text-muted-foreground">--</span>
+                <span className={css({ textStyle: 'xs', color: 'fg.muted' })}>
+                  --
+                </span>
               )}
-            </CardTitle>
+            </Card.Title>
           </div>
         </div>
-        <CardAction>
+        <div>
           <ConfirmSignOut>
-            <Button size="sm" variant="ghost">
+            <Button size="sm" variant="plain">
               <LogOutIcon />
               {t('auth:signOut.action')}
             </Button>
           </ConfirmSignOut>
-        </CardAction>
-      </CardHeader>
+        </div>
+      </Card.Header>
 
       <AccountCardRow label={t('account:userCard.name.label')}>
         <ChangeNameDrawer>
-          <Button variant="link" size="sm" className="-my-1.5">
-            <span className="truncate">
+          <Button variant="plain" size="sm" className={css({ my: '-1.5' })}>
+            <span className={css({ truncate: true })}>
               {session.data?.user.name || (
-                <span className="text-xs text-muted-foreground">--</span>
+                <span className={css({ textStyle: 'xs', color: 'fg.muted' })}>
+                  --
+                </span>
               )}
             </span>
-            <PenLineIcon className="size-3" />
-            <span className="sr-only">
+            <PenLineIcon className={css({ w: '3', h: '3' })} />
+            <span className={css({ srOnly: true })}>
               {t('account:userCard.name.updateAction')}
             </span>
           </Button>
         </ChangeNameDrawer>
       </AccountCardRow>
       <AccountCardRow label={t('account:userCard.email.label')}>
-        <p className="flex-1 truncate underline-offset-4">
+        <p
+          className={css({
+            flex: '1',
+            truncate: true,
+            textUnderlineOffset: '4px',
+          })}
+        >
           {!session.data?.user.emailVerified && (
-            <Badge size="sm" variant="warning" className="me-2">
+            <Badge size="sm" variant="outline" className={css({ me: '2' })}>
               {t('account:userCard.email.notVerified')}
             </Badge>
           )}
           {session.data?.user.email || (
-            <span className="text-xs text-muted-foreground">--</span>
+            <span className={css({ textStyle: 'xs', color: 'fg.muted' })}>
+              --
+            </span>
           )}
         </p>
       </AccountCardRow>
-    </Card>
+    </Card.Root>
   );
 };

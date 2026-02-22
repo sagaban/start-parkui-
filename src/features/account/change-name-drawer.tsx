@@ -5,15 +5,17 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { orpc } from '@/lib/orpc/client';
+import { css } from 'styled-system/css';
+
+import { orpc } from '~/lib/orpc/client';
 
 import {
   Form,
   FormField,
   FormFieldController,
   FormFieldLabel,
-} from '@/components/form';
-import { Button } from '@/components/ui/button';
+} from '~/components/form';
+import { Button } from '~/components/ui/button';
 import {
   ResponsiveDrawer,
   ResponsiveDrawerBody,
@@ -23,13 +25,13 @@ import {
   ResponsiveDrawerHeader,
   ResponsiveDrawerTitle,
   ResponsiveDrawerTrigger,
-} from '@/components/ui/responsive-drawer';
+} from '~/components/ui/responsive-drawer';
 
 import {
   FormFieldsAccountUpdateName,
   zFormFieldsAccountUpdateName,
-} from '@/features/account/schema';
-import { authClient } from '@/features/auth/client';
+} from '~/features/account/schema';
+import { authClient } from '~/features/auth/client';
 
 export const ChangeNameDrawer = (props: { children: ReactElement }) => {
   const { t } = useTranslation(['account']);
@@ -57,32 +59,38 @@ export const ChangeNameDrawer = (props: { children: ReactElement }) => {
   return (
     <ResponsiveDrawer
       open={open}
-      onOpenChange={(isOpen) => {
-        setOpen(isOpen);
+      onOpenChange={(details) => {
+        setOpen(details.open);
         form.reset();
       }}
     >
-      <ResponsiveDrawerTrigger render={props.children} />
+      <ResponsiveDrawerTrigger asChild>
+        {props.children}
+      </ResponsiveDrawerTrigger>
 
-      <ResponsiveDrawerContent className="sm:max-w-xs">
+      <ResponsiveDrawerContent className={css({ sm: { maxW: 'xs' } })}>
         <Form
           {...form}
           onSubmit={async ({ name }) => {
             updateUser.mutate({ name });
           }}
-          className="flex flex-col gap-4"
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4',
+          })}
         >
           <ResponsiveDrawerHeader>
             <ResponsiveDrawerTitle>
               {t('account:changeNameDrawer.title')}
             </ResponsiveDrawerTitle>
-            <ResponsiveDrawerDescription className="sr-only">
+            <ResponsiveDrawerDescription className={css({ srOnly: true })}>
               {t('account:changeNameDrawer.description')}
             </ResponsiveDrawerDescription>
           </ResponsiveDrawerHeader>
           <ResponsiveDrawerBody>
             <FormField>
-              <FormFieldLabel className="sr-only">
+              <FormFieldLabel className={css({ srOnly: true })}>
                 {t('account:changeNameDrawer.label')}
               </FormFieldLabel>
               <FormFieldController
@@ -97,7 +105,7 @@ export const ChangeNameDrawer = (props: { children: ReactElement }) => {
           <ResponsiveDrawerFooter>
             <Button
               type="submit"
-              className="w-full"
+              className={css({ w: 'full' })}
               size="lg"
               loading={updateUser.isPending}
             >

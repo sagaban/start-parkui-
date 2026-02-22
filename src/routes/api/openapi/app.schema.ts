@@ -3,8 +3,8 @@ import { ZodToJsonSchemaConverter } from '@orpc/zod/zod4';
 import { createFileRoute } from '@tanstack/react-router';
 import { json } from '@tanstack/react-start';
 
-import { envClient } from '@/env/client';
-import { router } from '@/server/router';
+import { envClient } from '~/env/client';
+import { router } from '~/server/router';
 
 const generator = new OpenAPIGenerator({
   schemaConverters: [new ZodToJsonSchemaConverter()],

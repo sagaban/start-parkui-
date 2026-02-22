@@ -1,29 +1,20 @@
 import { Link, LinkProps } from '@tanstack/react-router';
-import { VariantProps } from 'class-variance-authority';
-import { ComponentProps } from 'react';
+import { type ComponentProps } from 'react';
+import { styled } from 'styled-system/jsx';
+import { button, type ButtonVariantProps } from 'styled-system/recipes';
 
-import { cn } from '@/lib/tailwind/utils';
-
-import { buttonVariants } from '@/components/ui/button';
+const StyledLink = styled(Link, button);
 
 function ButtonLink({
-  className,
   children,
-  variant,
-  size,
   ...props
-}: VariantProps<typeof buttonVariants> &
+}: ButtonVariantProps &
   ComponentProps<'a'> &
   LinkProps & { className?: string }) {
   return (
-    <Link
-      {...props}
-      className={cn(buttonVariants({ variant, size, className }))}
-    >
-      <span className={'flex min-w-0 flex-1 items-center justify-center'}>
-        {children}
-      </span>
-    </Link>
+    <StyledLink {...(props as ComponentProps<typeof StyledLink>)}>
+      {children}
+    </StyledLink>
   );
 }
 

@@ -1,19 +1,11 @@
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
+import { Box } from 'styled-system/jsx';
 
-import { cn } from '@/lib/tailwind/utils';
+import { useFormField } from '~/components/form/form-field';
 
-import { useFormField } from './form-field';
-
-export const FormFieldHelper = ({
-  className,
-  ...props
-}: ComponentProps<'div'>) => {
+export const FormFieldHelper = (props: ComponentProps<typeof Box>) => {
   const ctx = useFormField();
   return (
-    <div
-      id={ctx.descriptionId}
-      className={cn('text-xs text-muted-foreground', className)}
-      {...props}
-    />
+    <Box id={ctx.descriptionId} fontSize="xs" color="fg.muted" {...props} />
   );
 };

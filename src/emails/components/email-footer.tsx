@@ -1,6 +1,6 @@
 import { Link, Section } from '@react-email/components';
 
-import { styles } from '@/emails/styles';
+import { styles } from '~/emails/styles';
 
 export const EmailFooter = () => {
   return (

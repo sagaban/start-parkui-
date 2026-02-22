@@ -1,10 +1,11 @@
 import { getUiState } from '@bearstudio/ui-state';
 import { useQuery } from '@tanstack/react-query';
+import { css } from 'styled-system/css';
 
-import { orpc } from '@/lib/orpc/client';
+import { orpc } from '~/lib/orpc/client';
 
-import { PageError } from '@/components/errors/page-error';
-import { Spinner } from '@/components/ui/spinner';
+import { PageError } from '~/components/errors/page-error';
+import { Spinner } from '~/components/ui/spinner';
 
 export function MailDevDevtoolPanel() {
   const devtoolsQuery = useQuery(orpc.config.devtools.queryOptions());
@@ -19,9 +20,27 @@ export function MailDevDevtoolPanel() {
   });
 
   return (
-    <div className="flex h-full flex-1 flex-col">
+    <div
+      className={css({
+        display: 'flex',
+        h: 'full',
+        flex: '1',
+        flexDirection: 'column',
+      })}
+    >
       {ui
-        .match('pending', () => <Spinner full />)
+        .match('pending', () => (
+          <div
+            className={css({
+              display: 'flex',
+              flex: '1',
+              alignItems: 'center',
+              justifyContent: 'center',
+            })}
+          >
+            <Spinner />
+          </div>
+        ))
         .match('error', () => <PageError type="unknown">{''}</PageError>)
         .match('unavailable', () => (
           <PageError
@@ -36,7 +55,7 @@ export function MailDevDevtoolPanel() {
         .match('default', (data) => (
           <iframe
             title="MailDev"
-            className="h-full w-full"
+            className={css({ h: 'full', w: 'full' })}
             src={data.maildevIframeSrc}
             // eslint-disable-next-line @eslint-react/dom/no-unsafe-iframe-sandbox
             sandbox="allow-same-origin allow-scripts"

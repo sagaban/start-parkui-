@@ -4,27 +4,29 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { Trans, useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { css } from 'styled-system/css';
+
 import {
   Form,
   FormField,
   FormFieldController,
   FormFieldHelper,
   FormFieldLabel,
-} from '@/components/form';
-import { Button } from '@/components/ui/button';
-import { ButtonLink } from '@/components/ui/button-link';
+} from '~/components/form';
+import { Button } from '~/components/ui/button';
+import { ButtonLink } from '~/components/ui/button-link';
 
-import { authClient } from '@/features/auth/client';
+import { authClient } from '~/features/auth/client';
 import {
   AUTH_EMAIL_OTP_EXPIRATION_IN_MINUTES,
   AUTH_SIGNUP_ENABLED,
-} from '@/features/auth/config';
-import { useMascot } from '@/features/auth/mascot';
+} from '~/features/auth/config';
+import { useMascot } from '~/features/auth/mascot';
 import {
   FormFieldsLoginVerify,
   zFormFieldsLoginVerify,
-} from '@/features/auth/schema';
-import { LoginEmailOtpHint } from '@/features/devtools/login-hint';
+} from '~/features/auth/schema';
+import { LoginEmailOtpHint } from '~/features/devtools/login-hint';
 
 const I18N_KEY_PAGE_PREFIX = AUTH_SIGNUP_ENABLED
   ? ('auth:pageLoginVerifyWithSignUp' as const)
@@ -78,17 +80,37 @@ export default function PageLoginVerify({
     <Form
       {...form}
       onSubmit={submitHandler}
-      className="flex flex-col gap-4 pb-12"
+      className={css({
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '4',
+        pb: '12',
+      })}
     >
-      <div className="flex flex-col gap-1">
-        <ButtonLink variant="link" to="/login">
+      <div
+        className={css({ display: 'flex', flexDirection: 'column', gap: '1' })}
+      >
+        <ButtonLink variant="plain" to="/login">
           <ArrowLeftIcon />
           {t('common:actions.back')}
         </ButtonLink>
-        <h1 className="text-lg font-bold text-balance">
+        <h1
+          className={css({
+            textStyle: 'lg',
+            fontWeight: 'bold',
+            textWrap: 'balance',
+          })}
+        >
           {t(`${I18N_KEY_PAGE_PREFIX}.title`)}
         </h1>
-        <p className="text-sm text-balance break-words text-muted-foreground">
+        <p
+          className={css({
+            textStyle: 'sm',
+            textWrap: 'balance',
+            wordBreak: 'break-word',
+            color: 'fg.muted',
+          })}
+        >
           <Trans
             t={t}
             i18nKey={`${I18N_KEY_PAGE_PREFIX}.description`}
@@ -101,19 +123,18 @@ export default function PageLoginVerify({
           />
         </p>
       </div>
-      <div className="grid gap-4">
+      <div className={css({ display: 'grid', gap: '4' })}>
         <FormField>
           <FormFieldLabel>{t('auth:common.otp.label')}</FormFieldLabel>
           <FormFieldController
             type="otp"
             control={form.control}
             name="otp"
-            size="lg"
             maxLength={6}
             autoSubmit
             autoFocus
           />
-          <FormFieldHelper className="text-xs">
+          <FormFieldHelper className={css({ textStyle: 'xs' })}>
             {t(`${I18N_KEY_PAGE_PREFIX}.expireHint`, {
               expiration: AUTH_EMAIL_OTP_EXPIRATION_IN_MINUTES,
             })}

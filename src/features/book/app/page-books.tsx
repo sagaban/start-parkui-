@@ -3,18 +3,20 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { orpc } from '@/lib/orpc/client';
+import { orpc } from '~/lib/orpc/client';
 
-import { PageError } from '@/components/errors/page-error';
-import { Button } from '@/components/ui/button';
+import { PageError } from '~/components/errors/page-error';
+import { Button } from '~/components/ui/button';
 
-import { BookCover } from '@/features/book/book-cover';
+import { css } from 'styled-system/css';
+
+import { BookCover } from '~/features/book/book-cover';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/app/page-layout';
+} from '~/layout/app/page-layout';
 
 export const PageBooks = () => {
   const { t } = useTranslation(['book']);
@@ -48,36 +50,68 @@ export const PageBooks = () => {
       <PageLayoutContent>
         {ui
           .match('pending', () => (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div
+              className={css({
+                display: 'grid',
+                gridTemplateColumns: '2',
+                gap: '4',
+                sm: { gridTemplateColumns: '4' },
+              })}
+            >
               {Array.from({ length: 8 }).map((_, index) => (
                 <BookCover
                   // eslint-disable-next-line @eslint-react/no-array-index-key
                   key={index}
                   book={{}}
-                  className="animate-pulse opacity-10"
+                  className={css({ animation: 'pulse', opacity: '0.1' })}
                 />
               ))}
             </div>
           ))
           .match('error', () => <PageError type="unknown-server-error" />)
           .match('empty', () => (
-            <div className="flex flex-1 text-sm text-muted-foreground">
+            <div
+              className={css({
+                display: 'flex',
+                flex: '1',
+                textStyle: 'sm',
+                color: 'fg.muted',
+              })}
+            >
               {t('book:common.notFound')}
             </div>
           ))
           .match('default', ({ items }) => (
-            <div className="flex flex-col gap-4 pb-20">
-              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div
+              className={css({
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '4',
+                pb: '20',
+              })}
+            >
+              <div
+                className={css({
+                  display: 'grid',
+                  gridTemplateColumns: '2',
+                  gap: '4',
+                  sm: { gridTemplateColumns: '4' },
+                })}
+              >
                 {items.map((item) => (
                   <Link
                     key={item.id}
                     to="/app/books/$id"
                     params={{ id: item.id }}
-                    className="group"
+                    className={css({ cursor: 'pointer' })}
                   >
                     <BookCover
                       book={item}
-                      className="transition duration-500 group-hover:-translate-y-2 group-hover:rotate-1"
+                      className={css({
+                        transition: 'all',
+                        transitionDuration: '500ms',
+                        _groupHover: { translateY: '-2', rotate: '1deg' },
+                      })}
                     />
                   </Link>
                 ))}
@@ -87,14 +121,14 @@ export const PageBooks = () => {
                       // eslint-disable-next-line @eslint-react/no-array-index-key
                       key={index}
                       book={{}}
-                      className="animate-pulse opacity-10"
+                      className={css({ animation: 'pulse', opacity: '0.1' })}
                     />
                   ))}
               </div>
 
               {booksQuery.hasNextPage && (
                 <Button
-                  variant="ghost"
+                  variant="plain"
                   onClick={() => booksQuery.fetchNextPage()}
                   loading={booksQuery.isFetchingNextPage}
                 >

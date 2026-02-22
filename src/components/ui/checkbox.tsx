@@ -1,92 +1,66 @@
-import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { cva } from 'class-variance-authority';
-import { CheckIcon, MinusIcon } from 'lucide-react';
-import React, { useId } from 'react';
+'use client';
+import {
+  Checkbox as ArkCheckbox,
+  useCheckboxContext,
+} from '@ark-ui/react/checkbox';
+import { type ComponentProps, forwardRef } from 'react';
+import { createStyleContext, styled } from 'styled-system/jsx';
+import { checkbox } from 'styled-system/recipes';
+import type { HTMLStyledProps } from 'styled-system/types';
 
-import { cn } from '@/lib/tailwind/utils';
+const { withProvider, withContext } = createStyleContext(checkbox);
 
-const labelVariants = cva(
-  'flex items-start gap-2.5 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-40',
-  {
-    variants: {
-      size: {
-        default: 'text-sm',
-        sm: 'gap-2 text-xs',
-        lg: 'gap-3 text-base',
-      },
-    },
-    defaultVariants: {
-      size: 'default',
-    },
-  }
-);
+export type RootProps = ComponentProps<typeof Root>;
+export type HiddenInputProps = ComponentProps<typeof HiddenInput>;
 
-const checkboxVariants = cva(
-  'flex flex-none cursor-pointer items-center justify-center rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-disabled:opacity-20 aria-invalid:focus-visible:ring-destructive/50 data-checked:bg-primary data-checked:text-primary-foreground data-disabled:cursor-not-allowed data-disabled:bg-muted-foreground data-indeterminate:border data-unchecked:border aria-invalid:data-unchecked:border-destructive',
-  {
-    variants: {
-      size: {
-        default: 'size-5 [&_svg]:size-3.5 [&_svg]:stroke-3',
-        sm: 'size-4 rounded-[5px] [&_svg]:size-2.5 [&_svg]:stroke-4',
-        lg: 'size-6 [&_svg]:size-4 [&_svg]:stroke-3',
-      },
-    },
-    defaultVariants: {
-      size: 'default',
-    },
-  }
-);
+export const Root = withProvider(ArkCheckbox.Root, 'root');
+export const RootProvider = withProvider(ArkCheckbox.RootProvider, 'root');
+export const Control = withContext(ArkCheckbox.Control, 'control');
+export const Group = withProvider(ArkCheckbox.Group, 'group');
+export const Label = withContext(ArkCheckbox.Label, 'label');
+export const HiddenInput = ArkCheckbox.HiddenInput;
 
-export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'type'> & {
-  /**
-   * By default, the checkbox is wrapped in a `<label>`. Set to `false` if you do not want it.
-   */
-  noLabel?: boolean;
-  labelProps?: React.ComponentProps<'label'>;
-  size?: 'default' | 'sm' | 'lg';
-};
+export {
+  type CheckboxCheckedState as CheckedState,
+  CheckboxGroupProvider as GroupProvider,
+} from '@ark-ui/react/checkbox';
 
-export function Checkbox({
-  children,
-  className,
-  noLabel,
-  labelProps,
-  size,
+export const Indicator = function Indicator({
+  ref,
   ...props
-}: CheckboxProps) {
-  const Comp = noLabel ? React.Fragment : 'label';
-
-  const _compId = useId();
-  const id = labelProps?.id ?? _compId;
-  const compProps = noLabel
-    ? {}
-    : {
-        ...labelProps,
-        id,
-        className: cn(labelVariants({ size }), labelProps?.className),
-      };
+}: HTMLStyledProps<'svg'> & { ref?: React.RefObject<SVGSVGElement | null> }) {
+  const { indeterminate, checked } = useCheckboxContext();
 
   return (
-    <Comp {...compProps}>
-      <CheckboxPrimitive.Root
-        className={cn(checkboxVariants({ size }), className)}
+    <ArkCheckbox.Indicator indeterminate={indeterminate} asChild>
+      <styled.svg
+        ref={ref}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3px"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         {...props}
-        aria-labelledby={id}
       >
-        <CheckboxPrimitive.Indicator
-          keepMounted={true}
-          className={cn(
-            'flex transition-transform duration-150 ease-in-out',
-            'data-checked:scale-100 data-unchecked:invisible data-unchecked:scale-75'
-          )}
-          render={(props, state) => (
-            <span {...props}>
-              {state.indeterminate ? <MinusIcon /> : <CheckIcon />}
-            </span>
-          )}
-        />
-      </CheckboxPrimitive.Root>
-      {children}
-    </Comp>
+        <title>Checkmark</title>
+        {indeterminate ? (
+          <path d="M5 12h14" />
+        ) : checked ? (
+          <path d="M20 6 9 17l-5-5" />
+        ) : null}
+      </styled.svg>
+    </ArkCheckbox.Indicator>
   );
-}
+};
+
+/** Single namespace for form and other consumers: Checkbox.Root, Checkbox.Group, etc. */
+export const Checkbox = {
+  Root,
+  RootProvider,
+  Control,
+  Group,
+  Label,
+  HiddenInput,
+  Indicator,
+} as const;

@@ -1,127 +1,54 @@
-import { NumberField } from '@base-ui/react/number-field';
-import { ChevronDown, ChevronUp, Minus, Plus } from 'lucide-react';
-import { ComponentProps, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
-import { mergeRefs } from 'react-merge-refs';
-import { match } from 'ts-pattern';
+'use client';
+import { NumberInput as ArkNumberInput } from '@ark-ui/react/number-input';
+import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
+import type { ComponentProps } from 'react';
+import { createStyleContext } from 'styled-system/jsx';
+import { numberInput } from 'styled-system/recipes';
 
-import { cn } from '@/lib/tailwind/utils';
+const { withProvider, withContext } = createStyleContext(numberInput);
 
-import { Button } from '@/components/ui/button';
-import type { Input } from '@/components/ui/input';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from '@/components/ui/input-group';
+export type RootProps = ComponentProps<typeof Root>;
+export const Root = withProvider(ArkNumberInput.Root, 'root');
+export const RootProvider = withProvider(ArkNumberInput.RootProvider, 'root');
+export const DecrementTrigger = withContext(
+  ArkNumberInput.DecrementTrigger,
+  'decrementTrigger',
+  {
+    defaultProps: { children: <ChevronDownIcon /> },
+  }
+);
+export const IncrementTrigger = withContext(
+  ArkNumberInput.IncrementTrigger,
+  'incrementTrigger',
+  {
+    defaultProps: { children: <ChevronUpIcon /> },
+  }
+);
+export const Input = withContext(ArkNumberInput.Input, 'input');
+export const Label = withContext(ArkNumberInput.Label, 'label');
+export const Scrubber = withContext(ArkNumberInput.Scrubber, 'scrubber');
+export const ValueText = withContext(ArkNumberInput.ValueText, 'valueText');
+export const Control = withContext(ArkNumberInput.Control, 'control', {
+  defaultProps: {
+    children: (
+      <>
+        <IncrementTrigger />
+        <DecrementTrigger />
+      </>
+    ),
+  },
+});
 
-type InputProps = ComponentProps<typeof Input>;
-type InputPropsRoot = Pick<InputProps, 'placeholder' | 'size' | 'aria-invalid'>;
+export { NumberInputContext as Context } from '@ark-ui/react/number-input';
 
-type NumberInputProps = ComponentProps<typeof NumberField.Root> &
-  InputPropsRoot & {
-    inputProps?: Omit<RemoveFromType<InputProps, InputPropsRoot>, 'endElement'>;
-    buttons?: 'classic' | 'mobile';
-    inCents?: boolean;
-  } & {
-    ref?: React.Ref<HTMLInputElement | null>;
-  };
-
-export const NumberInput = ({
-  inputProps,
-  size,
-  placeholder,
-  locale,
-  buttons,
-  className,
-  onKeyDown,
-  ref,
-  'aria-invalid': invalid,
-  ...props
-}: NumberInputProps) => {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const { i18n } = useTranslation();
-  const buttonSize = match(size)
-    .with('default', undefined, null, () => 'icon' as const)
-    .with('sm', () => 'icon-sm' as const)
-    .with('lg', () => 'icon-lg' as const)
-    .exhaustive();
-
-  const _locale = locale ?? i18n.language;
-
-  return (
-    <NumberField.Root
-      {...props}
-      locale={_locale}
-      className={cn(className)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter') {
-          // Make sure that the value is updated when pressing enter
-          inputRef.current?.blur();
-          inputRef.current?.focus();
-        }
-        onKeyDown?.(e);
-      }}
-    >
-      <NumberField.Group className="flex gap-2">
-        {buttons === 'mobile' && (
-          <NumberField.Decrement
-            render={
-              <Button
-                variant="secondary"
-                size={buttonSize}
-                disabled={props.disabled || props.readOnly}
-              />
-            }
-          >
-            <Minus />
-          </NumberField.Decrement>
-        )}
-        <InputGroup size={size}>
-          <NumberField.Input
-            render={
-              <InputGroupInput
-                aria-invalid={invalid}
-                ref={mergeRefs([ref, inputRef])}
-                placeholder={placeholder}
-                inputMode="decimal"
-                {...inputProps}
-              />
-            }
-          />
-          {buttons === 'classic' && (
-            <NumberField.Group
-              render={
-                <InputGroupAddon
-                  align="inline-end"
-                  className="flex flex-col gap-0 py-0"
-                />
-              }
-            >
-              <NumberField.Increment>
-                <ChevronUp />
-              </NumberField.Increment>
-              <NumberField.Decrement>
-                <ChevronDown />
-              </NumberField.Decrement>
-            </NumberField.Group>
-          )}
-        </InputGroup>
-
-        {buttons === 'mobile' && (
-          <NumberField.Increment
-            render={
-              <Button
-                variant="secondary"
-                size={buttonSize}
-                disabled={props.disabled || props.readOnly}
-              />
-            }
-          >
-            <Plus />
-          </NumberField.Increment>
-        )}
-      </NumberField.Group>
-    </NumberField.Root>
-  );
-};
+export const NumberInput = {
+  Root,
+  RootProvider,
+  Control,
+  DecrementTrigger,
+  IncrementTrigger,
+  Input,
+  Label,
+  Scrubber,
+  ValueText,
+} as const;

@@ -2,7 +2,7 @@ import { OpenAPIHandler } from '@orpc/openapi/fetch';
 import { CORSPlugin, ResponseHeadersPlugin } from '@orpc/server/plugins';
 import { createFileRoute } from '@tanstack/react-router';
 
-import { router } from '@/server/router';
+import { router } from '~/server/router';
 
 const handler = new OpenAPIHandler(router, {
   plugins: [new CORSPlugin(), new ResponseHeadersPlugin()],

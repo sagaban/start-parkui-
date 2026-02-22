@@ -1,10 +1,12 @@
-import { cn } from '@/lib/tailwind/utils';
+import type { ComponentProps } from 'react';
+import { forwardRef } from 'react';
+import { Flex } from 'styled-system/jsx';
 
-export function FormFieldContainer(props: React.ComponentProps<'div'>) {
-  return (
-    <div
-      {...props}
-      className={cn('flex flex-1 flex-col gap-1', props.className)}
-    />
-  );
-}
+export const FormFieldContainer = function FormFieldContainer({
+  ref,
+  ...props
+}: ComponentProps<typeof Flex> & {
+  ref?: React.RefObject<HTMLDivElement | null>;
+}) {
+  return <Flex ref={ref} flex="1" direction="column" gap="1" {...props} />;
+};

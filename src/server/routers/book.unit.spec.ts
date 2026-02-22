@@ -2,15 +2,15 @@ import { call } from '@orpc/server';
 import { omit } from 'remeda';
 import { describe, expect, it } from 'vitest';
 
-import { Book } from '@/features/book/schema';
-import { Book as BookFromDb, Prisma } from '@/server/db/generated/client';
-import bookRouter from '@/server/routers/book';
+import { Book } from '~/features/book/schema';
+import { Book as BookFromDb, Prisma } from '~/server/db/generated/client';
+import bookRouter from '~/server/routers/book';
 import {
   mockDb,
   mockGetSession,
   mockUser,
   mockUserHasPermission,
-} from '@/server/routers/test-utils';
+} from '~/server/routers/test-utils';
 
 const now = new Date();
 

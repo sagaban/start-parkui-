@@ -2,15 +2,17 @@ import { useQuery } from '@tanstack/react-query';
 import { useFormContext } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 
-import { orpc } from '@/lib/orpc/client';
+import { orpc } from '~/lib/orpc/client';
 
 import {
   FormField,
   FormFieldController,
   FormFieldLabel,
-} from '@/components/form';
+} from '~/components/form';
 
-import { FormFieldsBook } from '@/features/book/schema';
+import { css } from 'styled-system/css';
+
+import { FormFieldsBook } from '~/features/book/schema';
 
 export const FormBook = () => {
   const form = useFormContext<FormFieldsBook>();
@@ -19,7 +21,9 @@ export const FormBook = () => {
   const genresQuery = useQuery(orpc.genre.getAll.queryOptions());
 
   return (
-    <div className="flex flex-col gap-4">
+    <div
+      className={css({ display: 'flex', flexDirection: 'column', gap: '4' })}
+    >
       <FormField>
         <FormFieldLabel>{t('book:common.title.label')}</FormFieldLabel>
         <FormFieldController
@@ -37,11 +41,11 @@ export const FormBook = () => {
       <FormField>
         <FormFieldLabel>{t('book:common.genre.label')}</FormFieldLabel>
         <FormFieldController
-          type="combobox"
+          type="select"
           control={form.control}
           name="genreId"
-          items={(genresQuery.data?.items ?? []).map((genre) => ({
-            value: genre.id,
+          options={(genresQuery.data?.items ?? []).map((genre) => ({
+            id: genre.id,
             label: genre.name,
           }))}
         />

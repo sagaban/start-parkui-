@@ -1,11 +1,11 @@
 import { call } from '@orpc/server';
 import { describe, expect, it } from 'vitest';
 
-import accountRouter from '@/server/routers/account';
+import accountRouter from '~/server/routers/account';
 import {
   mockGetSession,
   mockUserHasPermission,
-} from '@/server/routers/test-utils';
+} from '~/server/routers/test-utils';
 
 describe('account router', () => {
   describe('submitOnboarding', () => {

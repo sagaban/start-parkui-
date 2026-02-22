@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { previewEmailRoute } from '@/server/email';
+import { previewEmailRoute } from '~/server/email';
 
 export const Route = createFileRoute('/api/dev/email/$template')({
   server: {

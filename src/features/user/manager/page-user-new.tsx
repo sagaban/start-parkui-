@@ -5,23 +5,25 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { orpc } from '@/lib/orpc/client';
-import { useNavigateBack } from '@/hooks/use-navigate-back';
+import { orpc } from '~/lib/orpc/client';
+import { useNavigateBack } from '~/hooks/use-navigate-back';
 
-import { BackButton } from '@/components/back-button';
-import { Form } from '@/components/form';
-import { PreventNavigation } from '@/components/prevent-navigation';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { BackButton } from '~/components/back-button';
+import { Form } from '~/components/form';
+import { PreventNavigation } from '~/components/prevent-navigation';
+import { Button } from '~/components/ui/button';
+import * as Card from '~/components/ui/card';
 
-import { FormUser } from '@/features/user/manager/form-user';
-import { zFormFieldsUser } from '@/features/user/schema';
+import { css } from 'styled-system/css';
+
+import { FormUser } from '~/features/user/manager/form-user';
+import { zFormFieldsUser } from '~/features/user/schema';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/manager/page-layout';
+} from '~/layout/manager/page-layout';
 
 export const PageUserNew = () => {
   const { t } = useTranslation(['user']);
@@ -81,7 +83,7 @@ export const PageUserNew = () => {
               <Button
                 size="sm"
                 type="submit"
-                className="min-w-20"
+                className={css({ minW: '20' })}
                 loading={userCreate.isPending}
               >
                 {t('user:manager.new.createButton.label')}
@@ -93,11 +95,11 @@ export const PageUserNew = () => {
             </PageLayoutTopBarTitle>
           </PageLayoutTopBar>
           <PageLayoutContent>
-            <Card>
-              <CardContent>
+            <Card.Root>
+              <Card.Body>
                 <FormUser />
-              </CardContent>
-            </Card>
+              </Card.Body>
+            </Card.Root>
           </PageLayoutContent>
         </PageLayout>
       </Form>

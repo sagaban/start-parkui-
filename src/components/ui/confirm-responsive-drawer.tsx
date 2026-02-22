@@ -6,9 +6,8 @@ import {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDisclosure } from 'react-use-disclosure';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '~/components/ui/button';
 import {
   ResponsiveDrawer,
   ResponsiveDrawerClose,
@@ -17,7 +16,8 @@ import {
   ResponsiveDrawerFooter,
   ResponsiveDrawerHeader,
   ResponsiveDrawerTitle,
-} from '@/components/ui/responsive-drawer';
+} from '~/components/ui/responsive-drawer';
+import { useDisclosure } from '~/hooks/use-disclosure';
 
 export const ConfirmResponsiveDrawer = (props: {
   enabled?: boolean;
@@ -27,6 +27,7 @@ export const ConfirmResponsiveDrawer = (props: {
   onConfirm: () => unknown | Promise<unknown>;
   confirmText?: ReactNode;
   confirmVariant?: ComponentProps<typeof Button>['variant'];
+  confirmColorPalette?: ComponentProps<typeof Button>['colorPalette'];
   cancelText?: ReactNode;
 }) => {
   const { t } = useTranslation(['common', 'components']);
@@ -72,18 +73,18 @@ export const ConfirmResponsiveDrawer = (props: {
       {childrenWithOnOpen}
       <ResponsiveDrawer
         open={isOpen}
-        onOpenChange={(isOpen) => {
-          if (isOpen) {
+        onOpenChange={(details) => {
+          if (details.open) {
             open();
             return;
           }
           handleCancel();
         }}
+        size="xs"
       >
         <ResponsiveDrawerContent
           hideCloseButton
-          className="sm:max-w-xs"
-          onKeyDown={(e) => {
+          onKeyDown={(e: React.KeyboardEvent) => {
             if (e.key === 'Enter') {
               e.preventDefault();
               handleConfirm();
@@ -97,15 +98,21 @@ export const ConfirmResponsiveDrawer = (props: {
             </ResponsiveDrawerDescription>
           </ResponsiveDrawerHeader>
           <ResponsiveDrawerFooter>
-            <ResponsiveDrawerClose
-              render={<Button variant="secondary" className="max-sm:w-full" />}
-            >
-              {props.cancelText ??
-                t('components:confirmResponsiveDrawer.cancelText')}
+            <ResponsiveDrawerClose asChild>
+              <Button
+                size="lg"
+                variant="subtle"
+                w={{ base: 'full', sm: 'auto' }}
+              >
+                {props.cancelText ??
+                  t('components:confirmResponsiveDrawer.cancelText')}
+              </Button>
             </ResponsiveDrawerClose>
             <Button
-              variant={props.confirmVariant ?? 'default'}
-              className="max-sm:w-full"
+              size="lg"
+              variant={props.confirmVariant ?? 'solid'}
+              colorPalette={props.confirmColorPalette}
+              w={{ base: 'full', sm: 'auto' }}
               loading={isPending}
               onClick={handleConfirm}
             >

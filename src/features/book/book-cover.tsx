@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 
-import { cn } from '@/lib/tailwind/utils';
+import { css, cx } from 'styled-system/css';
 
-import { envClient } from '@/env/client';
-import { Book } from '@/features/book/schema';
+import { envClient } from '~/env/client';
+import { Book } from '~/features/book/schema';
 
 export const BookCover = (props: {
   book: Partial<Pick<Book, 'title' | 'author' | 'genre' | 'coverId'>>;
@@ -14,9 +14,23 @@ export const BookCover = (props: {
 
   return (
     <div
-      className={cn(
-        '@container relative flex aspect-[2/3] flex-col justify-between overflow-hidden rounded-sm bg-neutral-800 p-[10%] pl-[16%] text-white shadow-2xl',
-        props.variant === 'tiny' && 'w-8 rounded-xs',
+      className={cx(
+        css({
+          containerType: 'inline-size',
+          position: 'relative',
+          display: 'flex',
+          aspectRatio: '2/3',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          overflow: 'hidden',
+          borderRadius: 'sm',
+          bg: 'neutral.800',
+          p: '[10%]',
+          pl: '[16%]',
+          color: 'white',
+          shadow: '2xl',
+        }),
+        props.variant === 'tiny' && css({ w: '8', borderRadius: 'xs' }),
         props.className
       )}
       style={
@@ -27,40 +41,123 @@ export const BookCover = (props: {
             }
       }
     >
-      <div className="absolute inset-y-0 left-0 z-10 w-[5%] bg-gradient-to-r from-black/0 to-black/10 bg-blend-screen" />
-      <div className="absolute inset-y-0 left-[5%] z-10 w-[2%] bg-gradient-to-r from-white/0 to-white/20 bg-blend-screen" />
-      <div className="absolute inset-y-0 left-[7%] z-10 w-[2%] bg-gradient-to-r from-white/0 to-white/20 bg-blend-screen" />
-      <div className="absolute -top-1/8 -right-1/8 z-10 aspect-square w-3/4 rounded-full bg-white/40 bg-blend-screen blur-xl @6xs:blur-2xl @5xs:blur-3xl" />
-      <div className="absolute -bottom-1/8 -left-1/8 z-10 aspect-square w-3/4 rounded-full bg-black/40 bg-blend-screen blur-xl @6xs:blur-2xl @5xs:blur-3xl" />
+      <div
+        className={css({
+          position: 'absolute',
+          top: '0',
+          bottom: '0',
+          left: '0',
+          zIndex: '10',
+          w: '[5%]',
+          backgroundImage:
+            'linear-gradient(to right, transparent, rgba(0,0,0,0.1))',
+          backgroundBlendMode: 'screen',
+        })}
+      />
+      <div
+        className={css({
+          position: 'absolute',
+          top: '0',
+          bottom: '0',
+          left: '[5%]',
+          zIndex: '10',
+          w: '[2%]',
+          backgroundImage:
+            'linear-gradient(to right, transparent, rgba(255,255,255,0.2))',
+          backgroundBlendMode: 'screen',
+        })}
+      />
+      <div
+        className={css({
+          position: 'absolute',
+          top: '0',
+          bottom: '0',
+          left: '[7%]',
+          zIndex: '10',
+          w: '[2%]',
+          backgroundImage:
+            'linear-gradient(to right, transparent, rgba(255,255,255,0.2))',
+          backgroundBlendMode: 'screen',
+        })}
+      />
+      <div
+        className={css({
+          position: 'absolute',
+          top: '[-12.5%]',
+          right: '[-12.5%]',
+          zIndex: '10',
+          aspectRatio: '1',
+          w: '3/4',
+          borderRadius: 'full',
+          bg: 'rgba(255,255,255,0.4)',
+          backgroundBlendMode: 'screen',
+          blur: 'xl',
+        })}
+      />
+      <div
+        className={css({
+          position: 'absolute',
+          bottom: '[-12.5%]',
+          left: '[-12.5%]',
+          zIndex: '10',
+          aspectRatio: '1',
+          w: '3/4',
+          borderRadius: 'full',
+          bg: 'rgba(0,0,0,0.4)',
+          backgroundBlendMode: 'screen',
+          blur: 'xl',
+        })}
+      />
       {!!props.book.coverId && (
         <>
           <img
             alt=""
-            className="absolute inset-0 h-full w-full object-cover"
+            className={css({
+              position: 'absolute',
+              inset: '0',
+              h: 'full',
+              w: 'full',
+              objectFit: 'cover',
+            })}
             src={`${envClient.VITE_S3_BUCKET_PUBLIC_URL}/${props.book.coverId}`}
           />
         </>
       )}
       <div
-        className={cn(
-          'relative flex flex-1 flex-col justify-between',
-          !!props.book.coverId && 'sr-only'
+        className={cx(
+          css({
+            position: 'relative',
+            display: 'flex',
+            flex: '1',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }),
+          !!props.book.coverId && css({ srOnly: true })
         )}
       >
         <h3
-          className={cn(
-            'text-sm leading-tight font-bold break-words @6xs:text-base @5xs:text-lg @4xs:text-xl',
-            props.variant === 'tiny' && 'text-[2px]'
+          className={cx(
+            css({
+              textStyle: 'sm',
+              lineHeight: 'tight',
+              fontWeight: 'bold',
+              wordBreak: 'break-word',
+            }),
+            props.variant === 'tiny' && css({ fontSize: '[2px]' })
           )}
         >
           {props.book.title ?? ''}
         </h3>
-        <div className="flex flex-col">
+        <div className={css({ display: 'flex', flexDirection: 'column' })}>
           {!!props.book.author && (
             <p
-              className={cn(
-                'text-xs break-words opacity-60',
-                props.variant === 'tiny' && 'text-[1px]'
+              className={cx(
+                css({
+                  textStyle: 'xs',
+                  wordBreak: 'break-word',
+                  opacity: '0.6',
+                }),
+                props.variant === 'tiny' && css({ fontSize: '[1px]' })
               )}
             >
               {t('book:common.byCapitalized')} {props.book.author}

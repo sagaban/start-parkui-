@@ -1,10 +1,15 @@
-import { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, ReactElement, ReactNode } from 'react';
+import { css } from 'styled-system/css';
 import { match } from 'ts-pattern';
 
-import { cn } from '@/lib/tailwind/utils';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { Button } from '~/components/ui/button';
+import { Span } from '~/components/ui/span';
+import { useIsMobile } from '~/hooks/use-mobile';
+import { cloneAsChild } from '~/lib/clone-as-child';
 
-import { Button } from '@/components/ui/button';
+const srOnlyClass = css({ srOnly: true });
+
+type ButtonSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg';
 
 export const ResponsiveIconButton = ({
   size = 'default',
@@ -12,24 +17,32 @@ export const ResponsiveIconButton = ({
   label,
   breakpoint,
   ...props
-}: Omit<ComponentProps<typeof Button>, 'size'> & {
+}: Omit<ComponentProps<typeof Button>, 'size' | 'children'> & {
+  children: ReactElement<{ children?: ReactNode }>;
   label: ReactNode;
   size?: 'xs' | 'sm' | 'default' | 'lg';
   breakpoint?: number;
 }) => {
   const isMobile = useIsMobile(breakpoint);
-  const buttonIconSize = match(size)
-    .with('default', () => 'icon' as const)
-    .with('xs', () => 'icon-xs' as const)
-    .with('sm', () => 'icon-sm' as const)
-    .with('lg', () => 'icon-lg' as const)
+  const buttonSize: ButtonSize = match(size)
+    .with('xs', () => (isMobile ? '2xs' : 'xs'))
+    .with('sm', () => (isMobile ? 'xs' : 'sm'))
+    .with('default', () => (isMobile ? 'sm' : 'md'))
+    .with('lg', () => (isMobile ? 'md' : 'lg'))
     .exhaustive();
-  const buttonSize = isMobile ? buttonIconSize : size;
 
   return (
     <Button size={buttonSize} {...props}>
-      {children}
-      <span className={cn(isMobile && 'sr-only')}>{label}</span>
+      {cloneAsChild({
+        children,
+        asChild: props.asChild,
+        render: (child) => (
+          <>
+            {child}
+            <Span className={isMobile ? srOnlyClass : undefined}>{label}</Span>
+          </>
+        ),
+      })}
     </Button>
   );
 };

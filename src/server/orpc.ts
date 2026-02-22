@@ -5,13 +5,13 @@ import { randomUUID } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
 import { match } from 'ts-pattern';
 
-import { envClient } from '@/env/client';
-import { Permission } from '@/features/auth/permissions';
-import { auth } from '@/server/auth';
-import { db } from '@/server/db';
-import { Prisma } from '@/server/db/generated/client';
-import { logger } from '@/server/logger';
-import { timingStore } from '@/server/timing-store';
+import { envClient } from '~/env/client';
+import { Permission } from '~/features/auth/permissions';
+import { auth } from '~/server/auth';
+import { db } from '~/server/db';
+import { Prisma } from '~/server/db/generated/client';
+import { logger } from '~/server/logger';
+import { timingStore } from '~/server/timing-store';
 
 const base = os
   .$context<ResponseHeadersPluginContext>()

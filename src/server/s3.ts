@@ -1,6 +1,6 @@
 import { custom } from '@better-upload/server/clients';
 
-import { envServer } from '@/env/server';
+import { envServer } from '~/env/server';
 
 export const uploadClient = custom({
   host: envServer.S3_HOST,

@@ -1,56 +1,75 @@
-import { FormFieldError } from '@/components/form';
-import { useFormField } from '@/components/form/form-field';
-import { FormFieldContainer } from '@/components/form/form-field-container';
-import { useFormFieldController } from '@/components/form/form-field-controller/context';
-import { FieldProps } from '@/components/form/types';
-import { Checkbox, CheckboxProps } from '@/components/ui/checkbox';
-import { CheckboxGroup } from '@/components/ui/checkbox-group';
+import type { ComponentProps } from 'react';
 
-type CheckboxOption = Omit<CheckboxProps, 'children' | 'value' | 'render'> & {
+import { useFormField } from '~/components/form/form-field';
+import { FormFieldContainer } from '~/components/form/form-field-container';
+import { useFormFieldController } from '~/components/form/form-field-controller/context';
+import { FormFieldError } from '~/components/form/form-field-error';
+import type { FieldProps } from '~/components/form/types';
+import type { RootProps as CheckboxRootProps } from '~/components/ui/checkbox';
+import { Checkbox } from '~/components/ui/checkbox';
+
+type CheckboxOption = Omit<
+  CheckboxRootProps,
+  'children' | 'checked' | 'onCheckedChange'
+> & {
   label: string;
   value: string;
 };
 
-export const FieldCheckboxGroup = (
-  props: FieldProps<
-    {
-      options: Array<CheckboxOption>;
-      containerProps?: React.ComponentProps<typeof FormFieldContainer>;
-    } & Omit<React.ComponentProps<typeof CheckboxGroup>, 'allValues'>
-  >
-) => {
-  const { containerProps, options, ...rest } = props;
+type GroupProps = ComponentProps<typeof Checkbox.Group>;
+
+type BaseProps = {
+  options: ReadonlyArray<CheckboxOption>;
+  containerProps?: ComponentProps<typeof FormFieldContainer>;
+  onValueChange?: (value: string[]) => void;
+} & Omit<GroupProps, 'value' | 'onValueChange'>;
+
+export const FieldCheckboxGroup = (props: FieldProps<BaseProps>) => {
+  const {
+    containerProps,
+    options,
+    onValueChange: onValueChangeProp,
+    value: _valueProp,
+    ...groupRest
+  } = props as BaseProps & { value?: string[] };
   const ctx = useFormField();
   const {
     field: { value, onChange, ...field },
     fieldState,
   } = useFormFieldController();
+
+  const groupValue = Array.isArray(value) ? value : [];
+
   return (
     <FormFieldContainer {...containerProps}>
-      <CheckboxGroup
+      <Checkbox.Group
+        {...groupRest}
         id={ctx.id}
         aria-invalid={fieldState.invalid ? true : undefined}
         aria-labelledby={ctx.labelId}
         aria-describedby={ctx.describedBy(fieldState.invalid)}
-        value={value}
-        onValueChange={(value, event) => {
-          onChange?.(value);
-          rest.onValueChange?.(value, event);
+        value={groupValue}
+        onValueChange={(nextValue: string[]) => {
+          onChange?.(nextValue);
+          onValueChangeProp?.(nextValue);
         }}
-        {...rest}
       >
-        {options.map(({ label, ...option }) => (
-          <Checkbox
-            key={`${ctx.id}-${option.value}`}
-            aria-invalid={fieldState.invalid ? true : undefined}
-            size={ctx.size}
-            {...field}
-            {...option}
-          >
-            {label}
-          </Checkbox>
-        ))}
-      </CheckboxGroup>
+        {options.map(
+          ({ label, value: optionValue, ...optionRest }: CheckboxOption) => (
+            <Checkbox.Root
+              key={`${ctx.id}-${optionValue}`}
+              aria-invalid={fieldState.invalid ? true : undefined}
+              value={optionValue}
+              {...field}
+              {...optionRest}
+            >
+              <Checkbox.Control />
+              <Checkbox.Indicator />
+              <Checkbox.Label>{label}</Checkbox.Label>
+            </Checkbox.Root>
+          )
+        )}
+      </Checkbox.Group>
       <FormFieldError />
     </FormFieldContainer>
   );

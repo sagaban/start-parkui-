@@ -1,13 +1,7 @@
-import { Loader2Icon } from 'lucide-react';
+import { ark } from '@ark-ui/react/factory';
+import type { ComponentProps } from 'react';
+import { styled } from 'styled-system/jsx';
+import { spinner } from 'styled-system/recipes';
 
-import { cn } from '@/lib/tailwind/utils';
-
-export const Spinner = (props: { full?: boolean; className?: string }) => {
-  return (
-    <span
-      className={cn(props.full && 'flex flex-1 items-center justify-center')}
-    >
-      <Loader2Icon className={cn('animate-spin', props.className)} />
-    </span>
-  );
-};
+export type SpinnerProps = ComponentProps<typeof Spinner>;
+export const Spinner = styled(ark.span, spinner);

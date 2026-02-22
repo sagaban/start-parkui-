@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { scalarUiResponse } from '@/server/openapi';
+import { scalarUiResponse } from '~/server/openapi';
 
 export const Route = createFileRoute('/api/openapi/app')({
   server: {

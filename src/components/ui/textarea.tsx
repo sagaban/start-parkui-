@@ -1,37 +1,7 @@
-import { InputGroup, InputGroupTextarea } from '@/components/ui/input-group';
+import { Field } from '@ark-ui/react/field';
+import type { ComponentProps } from 'react';
+import { styled } from 'styled-system/jsx';
+import { textarea } from 'styled-system/recipes';
 
-type TextareaProps = Pick<
-  React.ComponentProps<'textarea'>,
-  | 'className'
-  | 'placeholder'
-  | 'id'
-  | 'value'
-  | 'defaultValue'
-  | 'disabled'
-  | 'readOnly'
-  | 'aria-invalid'
-  | 'aria-describedby'
-  | 'autoFocus'
-  | 'autoCapitalize'
-  | 'autoComplete'
-  | 'autoCorrect'
-  | 'onBlur'
-  | 'onChange'
-  | 'onKeyDown'
-  | 'inputMode'
-  | 'rows'
-  | 'cols'
-> &
-  Pick<React.ComponentProps<typeof InputGroup>, 'size'> & {
-    ref?: React.Ref<HTMLTextAreaElement>;
-  };
-
-function Textarea({ ref, size, className, ...props }: TextareaProps) {
-  return (
-    <InputGroup size={size} className={className}>
-      <InputGroupTextarea {...props} ref={ref} data-slot="input" />
-    </InputGroup>
-  );
-}
-
-export { Textarea };
+export type TextareaProps = ComponentProps<typeof Textarea>;
+export const Textarea = styled(Field.Textarea, textarea);

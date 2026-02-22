@@ -3,8 +3,8 @@ import { RPCLink } from '@orpc/client/fetch';
 import { createORPCReactQueryUtils } from '@orpc/react-query';
 import type { RouterClient } from '@orpc/server';
 
-import { envClient } from '@/env/client';
-import { openDemoModeDrawer } from '@/features/demo/demo-mode-drawer';
+import { envClient } from '~/env/client';
+import { openDemoModeDrawer } from '~/features/demo/demo-mode-drawer';
 
 import type { Router } from './types';
 

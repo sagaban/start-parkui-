@@ -7,25 +7,27 @@ import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
-import { orpc } from '@/lib/orpc/client';
-import { useNavigateBack } from '@/hooks/use-navigate-back';
+import { orpc } from '~/lib/orpc/client';
+import { useNavigateBack } from '~/hooks/use-navigate-back';
 
-import { BackButton } from '@/components/back-button';
-import { Form } from '@/components/form';
-import { PreventNavigation } from '@/components/prevent-navigation';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Skeleton } from '@/components/ui/skeleton';
+import { BackButton } from '~/components/back-button';
+import { Form } from '~/components/form';
+import { PreventNavigation } from '~/components/prevent-navigation';
+import { Button } from '~/components/ui/button';
+import * as Card from '~/components/ui/card';
+import { Skeleton } from '~/components/ui/skeleton';
 
-import { authClient } from '@/features/auth/client';
-import { FormUser } from '@/features/user/manager/form-user';
-import { zFormFieldsUser } from '@/features/user/schema';
+import { css } from 'styled-system/css';
+
+import { authClient } from '~/features/auth/client';
+import { FormUser } from '~/features/user/manager/form-user';
+import { zFormFieldsUser } from '~/features/user/schema';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/manager/page-layout';
+} from '~/layout/manager/page-layout';
 
 export const PageUserUpdate = (props: { params: { id: string } }) => {
   const { t } = useTranslation(['user']);
@@ -115,7 +117,7 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
               <Button
                 size="sm"
                 type="submit"
-                className="min-w-20"
+                className={css({ minW: '20' })}
                 loading={userUpdate.isPending}
               >
                 {t('user:manager.update.updateButton.label')}
@@ -124,20 +126,24 @@ export const PageUserUpdate = (props: { params: { id: string } }) => {
           >
             <PageLayoutTopBarTitle>
               {ui
-                .match('pending', () => <Skeleton className="h-4 w-48" />)
+                .match('pending', () => (
+                  <Skeleton className={css({ h: '4', w: '48' })} />
+                ))
                 .match(['not-found', 'error'], () => (
-                  <AlertCircleIcon className="size-4 text-muted-foreground" />
+                  <AlertCircleIcon
+                    className={css({ w: '4', h: '4', color: 'fg.muted' })}
+                  />
                 ))
                 .match('default', ({ user }) => <>{user.name || user.email}</>)
                 .exhaustive()}
             </PageLayoutTopBarTitle>
           </PageLayoutTopBar>
           <PageLayoutContent>
-            <Card>
-              <CardContent>
+            <Card.Root>
+              <Card.Body>
                 <FormUser userId={props.params.id} />
-              </CardContent>
-            </Card>
+              </Card.Body>
+            </Card.Root>
           </PageLayoutContent>
         </PageLayout>
       </Form>

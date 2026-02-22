@@ -14,11 +14,11 @@ import {
   useRef,
 } from 'react';
 
-import { cn } from '@/lib/tailwind/utils';
+import { css, cx } from 'styled-system/css';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '~/components/ui/button';
 
-import type { UploadRoutes } from '@/routes/api/upload';
+import type { UploadRoutes } from '~/routes/api/upload';
 
 export type UploadButtonProps = {
   uploadRoute: UploadRoutes;
@@ -83,7 +83,7 @@ export const UploadButton = ({
   return (
     <>
       <Button
-        size={!children ? 'icon' : undefined}
+        size={!children ? 'sm' : undefined}
         loading={uploadMutation.isPending}
         disabled={uploadMutation.isPending || disabled}
         onClick={() => inputRef.current?.click()}
@@ -104,7 +104,7 @@ export const UploadButton = ({
         {...inputProps}
         id={innerId}
         ref={inputRef}
-        className={cn('hidden', inputProps?.className)}
+        className={cx(css({ display: 'none' }), inputProps?.className)}
         type="file"
         disabled={uploadMutation.isPending || disabled}
         onChange={(onChangeEvent) => {

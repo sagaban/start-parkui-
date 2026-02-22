@@ -1,8 +1,7 @@
-import { createContext, ReactNode, use, useId, useMemo } from 'react';
+import { createContext, type ReactNode, use, useId, useMemo } from 'react';
+import { Flex } from 'styled-system/jsx';
 
-import { cn } from '@/lib/tailwind/utils';
-
-import { FormFieldSize } from '@/components/form/types';
+import type { FormFieldSize } from '~/components/form/types';
 
 type FormFieldProps = {
   id?: string;
@@ -28,9 +27,9 @@ export const FormField = (props: FormFieldProps) => {
 
   return (
     <FormFieldContext value={contextValue}>
-      <div className={cn('flex flex-col gap-1.5', props.className)}>
+      <Flex direction="column" gap="1.5" className={props.className}>
         {props.children}
-      </div>
+      </Flex>
     </FormFieldContext>
   );
 };

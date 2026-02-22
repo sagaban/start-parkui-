@@ -1,9 +1,9 @@
 import { InitOptions } from 'i18next';
 import { keys } from 'remeda';
 
-import { DEFAULT_LANGUAGE_KEY, DEFAULT_NAMESPACE } from '@/lib/i18n/constants';
+import { DEFAULT_LANGUAGE_KEY, DEFAULT_NAMESPACE } from '~/lib/i18n/constants';
 
-import locales from '@/locales';
+import locales from '~/locales';
 
 export const i18nConfig: InitOptions = {
   defaultNS: DEFAULT_NAMESPACE,

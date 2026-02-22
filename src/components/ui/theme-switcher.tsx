@@ -1,4 +1,13 @@
 import {
+  MenuContent,
+  MenuItem,
+  MenuItemIndicator,
+  MenuPositioner,
+  MenuRoot,
+  MenuTrigger,
+} from '@ark-ui/react/menu';
+import type { TFunction } from 'i18next';
+import {
   CheckIcon,
   ChevronsUpDownIcon,
   MoonIcon,
@@ -6,73 +15,136 @@ import {
   SunMoonIcon,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from 'styled-system/css';
+import { Box, VisuallyHidden } from 'styled-system/jsx';
 import { match } from 'ts-pattern';
 
-import { cn } from '@/lib/tailwind/utils';
-import { useHydrated } from '@/hooks/use-hydrated';
-
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { Button } from './button';
 
 export const themes = ['system', 'light', 'dark'] as const;
+
+const menuContentClass = css({
+  minW: '8rem',
+  overflow: 'hidden',
+  rounded: 'l2',
+  bg: 'gray.2',
+  p: '1',
+  shadow: 'lg',
+  borderWidth: '1px',
+  borderColor: 'border',
+  zIndex: 'dropdown',
+});
+
+const menuItemClass = css({
+  display: 'flex',
+  alignItems: 'center',
+  gap: '2',
+  cursor: 'pointer',
+  rounded: 'l1',
+  px: '2',
+  py: '1.5',
+  fontSize: 'sm',
+  outline: 'none',
+  _hover: { bg: 'fg.subtle/10' },
+  _focus: { bg: 'fg.subtle/10' },
+});
+
+function ThemeIcon({ theme }: { theme: (typeof themes)[number] }) {
+  return (
+    <Box as="span" opacity="0.5" display="inline-flex" alignItems="center">
+      {match(theme)
+        .with('system', () => <SunMoonIcon />)
+        .with('light', () => <SunIcon />)
+        .with('dark', () => <MoonIcon />)
+        .exhaustive()}
+    </Box>
+  );
+}
+
+function themeLabel(
+  theme: (typeof themes)[number],
+  t: TFunction<readonly ['common']>
+): string {
+  return match(theme)
+    .with('system', () => t('common:themes.values.system'))
+    .with('light', () => t('common:themes.values.light'))
+    .with('dark', () => t('common:themes.values.dark'))
+    .exhaustive();
+}
 
 export const ThemeSwitcher = (props: { iconOnly?: boolean }) => {
   const { t } = useTranslation(['common']);
   const { theme, setTheme } = useTheme();
-  const hydrated = useHydrated();
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    // Hydration guard for next-themes (avoids mismatch before client mount)
+    /* eslint-disable @eslint-react/hooks-extra/no-direct-set-state-in-use-effect, react-hooks/set-state-in-effect */
+    setHydrated(true);
+    /* eslint-enable @eslint-react/hooks-extra/no-direct-set-state-in-use-effect, react-hooks/set-state-in-effect */
+  }, []);
 
   if (!hydrated) {
-    return <div className="size-9" />;
+    return <Box w="9" h="9" flexShrink={0} />;
   }
 
+  const currentTheme = (theme ?? 'system') as (typeof themes)[number];
+  const safeTheme = themes.includes(currentTheme) ? currentTheme : 'system';
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant={props.iconOnly ? 'ghost' : 'link'}
-            size={props.iconOnly ? 'icon' : 'default'}
-          />
-        }
-      >
-        {match(theme as (typeof themes)[number])
-          .with('system', () => <SunMoonIcon className="opacity-50" />)
-          .with('light', () => <SunIcon className="opacity-50" />)
-          .with('dark', () => <MoonIcon className="opacity-50" />)
-          .exhaustive()}
-        <span className={cn(props.iconOnly && 'sr-only')}>
-          {match(theme as (typeof themes)[number])
-            .with('system', () => t('common:themes.values.system'))
-            .with('light', () => t('common:themes.values.light'))
-            .with('dark', () => t('common:themes.values.dark'))
-            .exhaustive()}
-        </span>
-        {!props.iconOnly && <ChevronsUpDownIcon className="opacity-50" />}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {themes.map((item) => (
-          <DropdownMenuItem
-            key={item}
-            onClick={() => {
-              setTheme(item);
-            }}
-          >
-            <CheckIcon
-              className={cn(
-                'mt-0.5 size-4 self-start text-current',
-                theme === item ? 'opacity-100' : 'opacity-0'
-              )}
-            />
-            {t(`common:themes.values.${item}`)}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <MenuRoot>
+      <MenuTrigger asChild>
+        <Button
+          variant="plain"
+          color="fg.muted"
+          size={props.iconOnly ? 'sm' : 'md'}
+        >
+          <ThemeIcon theme={safeTheme} />
+          {props.iconOnly ? (
+            <VisuallyHidden>{themeLabel(safeTheme, t)}</VisuallyHidden>
+          ) : (
+            <>
+              <Box as="span">{themeLabel(safeTheme, t)}</Box>
+              <Box
+                as="span"
+                opacity="0.5"
+                display="inline-flex"
+                alignItems="center"
+              >
+                <ChevronsUpDownIcon />
+              </Box>
+            </>
+          )}
+        </Button>
+      </MenuTrigger>
+      <MenuPositioner>
+        <MenuContent className={menuContentClass}>
+          {themes.map((item) => (
+            <MenuItem
+              key={item}
+              value={item}
+              className={menuItemClass}
+              onSelect={() => {
+                setTheme(item);
+              }}
+            >
+              <MenuItemIndicator>
+                <Box
+                  as="span"
+                  mt="0.5"
+                  display="inline-flex"
+                  opacity={safeTheme === item ? 1 : 0}
+                >
+                  <CheckIcon />
+                </Box>
+              </MenuItemIndicator>
+              {t(`common:themes.values.${item}`)}
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </MenuPositioner>
+    </MenuRoot>
   );
 };

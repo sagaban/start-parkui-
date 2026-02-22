@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(head:*)",
+      "Bash(test:*)",
+      "Bash(cat:*)",
+      "Bash(cd:*)",
+      "Bash(find src:*)",
+      "Bash(tail:*)",
+      "Bash(npx panda:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)",
+      "Bash(grep error TS:*)",
+      "Bash(timeout 15 pnpm dev:*)",
+      "Bash(pnpm db:init:*)"
+    ]
+  }
+}

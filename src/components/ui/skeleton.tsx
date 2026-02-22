@@ -1,16 +1,40 @@
-import { cn } from '@/lib/tailwind/utils';
+import { ark } from '@ark-ui/react/factory';
+import { type ComponentProps } from 'react';
+import { Stack, type StackProps, styled } from 'styled-system/jsx';
+import { skeleton } from 'styled-system/recipes';
 
-function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <span
-      data-slot="skeleton"
-      className={cn(
-        'block max-w-full animate-pulse rounded-xs bg-black/10 dark:bg-white/20',
-        className
-      )}
-      {...props}
-    />
-  );
+export type SkeletonProps = ComponentProps<typeof Skeleton>;
+export const Skeleton = styled(ark.div, skeleton);
+
+export type SkeletonCircleProps = ComponentProps<typeof SkeletonCircle>;
+export const SkeletonCircle = styled(ark.div, skeleton, {
+  defaultProps: { circle: true },
+});
+
+export interface SkeletonTextProps extends SkeletonProps {
+  /**
+   * Number of lines to display
+   * @default 3
+   */
+  noOfLines?: number | undefined;
+  rootProps?: StackProps | undefined;
 }
 
-export { Skeleton };
+export const SkeletonText = function SkeletonText({
+  ref,
+  ...props
+}: SkeletonTextProps & { ref?: React.RefObject<HTMLDivElement | null> }) {
+  const { noOfLines = 3, gap, rootProps, ...skeletonProps } = props;
+  return (
+    <Stack ref={ref} gap={gap} width="full" {...rootProps}>
+      {[...Array(noOfLines).keys()].map((index) => (
+        <Skeleton
+          key={index}
+          height="4"
+          _last={{ maxW: noOfLines === 1 ? '100%' : '80%' }}
+          {...skeletonProps}
+        />
+      ))}
+    </Stack>
+  );
+};

@@ -7,19 +7,13 @@ import React, {
   useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
-import { mergeRefs } from 'react-merge-refs';
+import { css, cx } from 'styled-system/css';
 
-import { cn } from '@/lib/tailwind/utils';
-import { useValueHasChanged } from '@/hooks/use-value-has-changed';
-
-import { Input } from '@/components/ui/input';
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from '@/components/ui/input-group';
-import { Spinner } from '@/components/ui/spinner';
+import { Button } from '~/components/ui/button';
+import { Input } from '~/components/ui/input';
+import { InputGroup } from '~/components/ui/input-group';
+import { Spinner } from '~/components/ui/spinner';
+import { useValueHasChanged } from '~/hooks/use-value-has-changed';
 
 type CustomProps = {
   value?: string;
@@ -48,7 +42,7 @@ export const SearchInput = ({
 }: SearchInputProps & { ref?: React.RefObject<HTMLInputElement | null> }) => {
   const { t } = useTranslation(['components']);
   const internalRef = useRef<HTMLInputElement>(null);
-  const inputRef = mergeRefs([ref, internalRef]);
+  const inputRef = ref ?? internalRef;
 
   const [search, setSearch] = useState<string>(value ?? defaultValue ?? '');
 
@@ -75,7 +69,7 @@ export const SearchInput = ({
 
   const handleClear = () => {
     setSearch('');
-    internalRef.current?.focus();
+    inputRef.current?.focus();
   };
 
   const handleEscape = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -89,24 +83,37 @@ export const SearchInput = ({
     if (loading) return <Spinner />;
     if (!disabled && search)
       return (
-        <InputGroupButton
+        <Button
           onClick={handleClear}
-          variant="ghost"
-          size="icon-xs"
-          className="mr-0.5"
+          variant="plain"
+          size="2xs"
+          className={css({ mr: '0.5' })}
         >
-          <span className="sr-only">
+          <span className={css({ srOnly: true })}>
             {clearLabel ?? t('components:searchInput.clear')}
           </span>
           <XIcon />
-        </InputGroupButton>
+        </Button>
       );
-    return <SearchIcon className={cn(disabled && 'opacity-30')} />;
+    return (
+      <SearchIcon
+        className={cx(disabled ? css({ opacity: '0.3' }) : undefined)}
+      />
+    );
   };
 
+  const inputGroupSize =
+    size && !['2xs', '2xl'].includes(size as string)
+      ? (size as ComponentProps<typeof InputGroup>['size'])
+      : undefined;
+
   return (
-    <InputGroup size={size} className={className}>
-      <InputGroupInput
+    <InputGroup
+      size={inputGroupSize}
+      endElement={getEndElement()}
+      className={className}
+    >
+      <Input
         {...rest}
         ref={inputRef}
         onChange={handleChange}
@@ -114,8 +121,8 @@ export const SearchInput = ({
         placeholder={placeholder ?? t('components:searchInput.placeholder')}
         onKeyDown={handleEscape}
         disabled={disabled}
+        size={size}
       />
-      <InputGroupAddon align="inline-end">{getEndElement()}</InputGroupAddon>
     </InputGroup>
   );
 };

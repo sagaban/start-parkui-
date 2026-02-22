@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 
+import { css } from 'styled-system/css';
+
 import {
   ResponsiveDrawer,
   ResponsiveDrawerBody,
@@ -7,7 +9,7 @@ import {
   ResponsiveDrawerDescription,
   ResponsiveDrawerHeader,
   ResponsiveDrawerTitle,
-} from '@/components/ui/responsive-drawer';
+} from '~/components/ui/responsive-drawer';
 
 type Store = {
   open: boolean;
@@ -32,7 +34,10 @@ export const DemoModeDrawer = () => {
   const setOpen = useStore((state) => state.setOpen);
 
   return (
-    <ResponsiveDrawer open={open} onOpenChange={(isOpen) => setOpen(isOpen)}>
+    <ResponsiveDrawer
+      open={open}
+      onOpenChange={(details) => setOpen(details.open)}
+    >
       <ResponsiveDrawerContent dir="ltr">
         <ResponsiveDrawerHeader>
           <ResponsiveDrawerTitle>👋 Demo Mode</ResponsiveDrawerTitle>
@@ -40,22 +45,42 @@ export const DemoModeDrawer = () => {
             This is a <strong>read-only demo</strong>, this action is disabled.
           </ResponsiveDrawerDescription>
         </ResponsiveDrawerHeader>
-        <ResponsiveDrawerBody className="flex flex-col gap-4">
-          <p className="text-sm text-muted-foreground">
+        <ResponsiveDrawerBody
+          className={css({
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '4',
+          })}
+        >
+          <p className={css({ textStyle: 'sm', color: 'fg.muted' })}>
             You can test the full app starter on your own with the following
             command:
           </p>
-          <pre className="rounded-md bg-neutral-800 px-4 py-3 font-mono text-sm text-white">
-            <code className="whitespace-break-spaces">
+          <pre
+            className={css({
+              borderRadius: 'md',
+              bg: 'neutral.800',
+              px: '4',
+              py: '3',
+              fontFamily: 'mono',
+              textStyle: 'sm',
+              color: 'white',
+            })}
+          >
+            <code className={css({ whiteSpace: 'break-spaces' })}>
               npx create-start-ui@latest --web myApp
             </code>
           </pre>
-          <p className="text-sm text-muted-foreground">
+          <p className={css({ textStyle: 'sm', color: 'fg.muted' })}>
             You can also check the{' '}
             <a
               // eslint-disable-next-line sonarjs/no-clear-text-protocols
               href="http://web.start-ui.com"
-              className="text-foreground underline underline-offset-4"
+              className={css({
+                color: 'fg.default',
+                textDecoration: 'underline',
+                textUnderlineOffset: '4px',
+              })}
               target="_blank"
               rel="noreferrer noopener"
             >
@@ -63,11 +88,21 @@ export const DemoModeDrawer = () => {
             </a>{' '}
             for more information.
           </p>
-          <p className="text-sm text-balance text-muted-foreground">
+          <p
+            className={css({
+              textStyle: 'sm',
+              textWrap: 'balance',
+              color: 'fg.muted',
+            })}
+          >
             Don&apos;t want to do it on your own? This starter is made by the{' '}
             <a
               href="https://bearstudio.fr/en"
-              className="text-foreground underline underline-offset-4"
+              className={css({
+                color: 'fg.default',
+                textDecoration: 'underline',
+                textUnderlineOffset: '4px',
+              })}
               target="_blank"
               rel="noreferrer noopener"
             >
@@ -76,7 +111,11 @@ export const DemoModeDrawer = () => {
             , we will be happy to help you! Contact us at{' '}
             <a
               href="mailto:start-ui@bearstudio.fr"
-              className="text-foreground underline underline-offset-4"
+              className={css({
+                color: 'fg.default',
+                textDecoration: 'underline',
+                textUnderlineOffset: '4px',
+              })}
               target="_blank"
               rel="noreferrer noopener"
             >

@@ -13,7 +13,9 @@ import { useTheme } from 'next-themes';
 import { useTranslation } from 'react-i18next';
 import { match } from 'ts-pattern';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { css } from 'styled-system/css';
+
+import * as Avatar from '~/components/ui/avatar';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,20 +26,20 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '~/components/ui/dropdown-menu';
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from '@/components/ui/sidebar';
-import { themes } from '@/components/ui/theme-switcher';
+} from '~/components/ui/sidebar';
+import { themes } from '~/components/ui/theme-switcher';
 
-import { authClient } from '@/features/auth/client';
-import { ConfirmSignOut } from '@/features/auth/confirm-signout';
-import { WithPermissions } from '@/features/auth/with-permission';
-import { BuildInfoDrawer } from '@/features/build-info/build-info-drawer';
-import { BuildInfoVersion } from '@/features/build-info/build-info-version';
+import { authClient } from '~/features/auth/client';
+import { ConfirmSignOut } from '~/features/auth/confirm-signout';
+import { WithPermissions } from '~/features/auth/with-permission';
+import { BuildInfoDrawer } from '~/features/build-info/build-info-drawer';
+import { BuildInfoVersion } from '~/features/build-info/build-info-version';
 
 export function NavUser() {
   const { t } = useTranslation(['common', 'auth', 'layout']);
@@ -55,41 +57,92 @@ export function NavUser() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <SidebarMenuButton
-                size="lg"
-                className="data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground"
+        <DropdownMenu
+          positioning={{
+            placement: isMobile ? 'bottom-end' : 'right-end',
+            offset: { mainAxis: 4 },
+          }}
+        >
+          <DropdownMenuTrigger asChild>
+            <SidebarMenuButton
+              size="lg"
+              className={css({
+                _open: {
+                  bg: 'gray.a3',
+                  color: 'gray.12',
+                },
+              })}
+            >
+              <Avatar.Root className={css({ w: '8', h: '8' })}>
+                <Avatar.Image src={user.avatar} alt={user.name} />
+                <Avatar.Fallback name={user.name ?? ''} />
+              </Avatar.Root>
+              <div
+                className={css({
+                  display: 'grid',
+                  flex: '1',
+                  textAlign: 'left',
+                  textStyle: 'sm',
+                  lineHeight: 'tight',
+                })}
+              >
+                <span
+                  className={css({ truncate: true, fontWeight: 'semibold' })}
+                >
+                  {user.name}
+                </span>
+              </div>
+              <ChevronsUpDownIcon
+                className={css({ ml: 'auto', w: '4', h: '4' })}
               />
-            }
-          >
-            <Avatar className="size-8">
-              <AvatarImage src={user.avatar} alt={user.name} />
-              <AvatarFallback variant="boring" name={user.name ?? ''} />
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-semibold">{user.name}</span>
-            </div>
-            <ChevronsUpDownIcon className="ml-auto size-4" />
+            </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="min-w-56 rounded-lg"
-            side={isMobile ? 'bottom' : 'right'}
-            align="end"
-            sideOffset={4}
-            finalFocus={false}
+            className={css({ minW: '56', borderRadius: 'lg' })}
           >
             <DropdownMenuGroup>
-              <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  <Avatar className="size-8">
-                    <AvatarImage src={user.avatar} alt={user.name} />
-                    <AvatarFallback variant="boring" name={user.name ?? ''} />
-                  </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">{user.name}</span>
-                    <span className="truncate text-xs text-muted-foreground">
+              <DropdownMenuLabel
+                className={css({ p: '0', fontWeight: 'normal' })}
+              >
+                <div
+                  className={css({
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '2',
+                    px: '1',
+                    py: '1.5',
+                    textAlign: 'left',
+                    textStyle: 'sm',
+                  })}
+                >
+                  <Avatar.Root className={css({ w: '8', h: '8' })}>
+                    <Avatar.Image src={user.avatar} alt={user.name} />
+                    <Avatar.Fallback name={user.name ?? ''} />
+                  </Avatar.Root>
+                  <div
+                    className={css({
+                      display: 'grid',
+                      flex: '1',
+                      textAlign: 'left',
+                      textStyle: 'sm',
+                      lineHeight: 'tight',
+                    })}
+                  >
+                    <span
+                      className={css({
+                        truncate: true,
+                        fontWeight: 'semibold',
+                      })}
+                    >
+                      {user.name}
+                    </span>
+                    <span
+                      className={css({
+                        truncate: true,
+                        textStyle: 'xs',
+                        color: 'fg.muted',
+                      })}
+                    >
                       {user.email}
                     </span>
                   </div>
@@ -98,36 +151,34 @@ export function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem
-                render={
-                  <Link
-                    to="/manager/account"
-                    onClick={() => setOpenMobile(false)}
-                  />
-                }
-              >
-                <CircleUserIcon />
-                {t('layout:nav.account')}
+              <DropdownMenuItem value="account" asChild>
+                <Link
+                  to="/manager/account"
+                  onClick={() => setOpenMobile(false)}
+                >
+                  <CircleUserIcon />
+                  {t('layout:nav.account')}
+                </Link>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+            <DropdownMenuRadioGroup
+              value={theme}
+              onValueChange={(details) => setTheme(details.value)}
+            >
               {themes.map((item) => (
-                <DropdownMenuRadioItem
-                  key={item}
-                  value={item}
-                  icon={match(theme as (typeof themes)[number])
+                <DropdownMenuRadioItem key={item} value={item}>
+                  {match(item)
                     .with('system', () => (
-                      <SunMoonIcon className="text-muted-foreground" />
+                      <SunMoonIcon className={css({ color: 'fg.muted' })} />
                     ))
                     .with('light', () => (
-                      <SunIcon className="text-muted-foreground" />
+                      <SunIcon className={css({ color: 'fg.muted' })} />
                     ))
                     .with('dark', () => (
-                      <MoonIcon className="text-muted-foreground" />
+                      <MoonIcon className={css({ color: 'fg.muted' })} />
                     ))
                     .exhaustive()}
-                >
                   {t(`common:themes.values.${item}`)}
                 </DropdownMenuRadioItem>
               ))}
@@ -141,36 +192,40 @@ export function NavUser() {
                   },
                 ]}
               >
-                <DropdownMenuItem render={<Link to="/app" />}>
-                  <MonitorSmartphoneIcon />
-                  {t('layout:nav.openApp')}
+                <DropdownMenuItem value="open-app" asChild>
+                  <Link to="/app">
+                    <MonitorSmartphoneIcon />
+                    {t('layout:nav.openApp')}
+                  </Link>
                 </DropdownMenuItem>
               </WithPermissions>
-              <DropdownMenuItem
-                render={
-                  <a
-                    href="/api/openapi/app"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  />
-                }
-              >
-                <BookOpenIcon />
-                {t('layout:nav.apiDocumentation')}
+              <DropdownMenuItem value="api-docs" asChild>
+                <a
+                  href="/api/openapi/app"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <BookOpenIcon />
+                  {t('layout:nav.apiDocumentation')}
+                </a>
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <ConfirmSignOut>
-              <DropdownMenuItem closeOnClick={false}>
+              <DropdownMenuItem value="sign-out">
                 <LogOutIcon />
                 {t('auth:signOut.action')}
               </DropdownMenuItem>
             </ConfirmSignOut>
             <DropdownMenuSeparator />
-            <BuildInfoDrawer nativeButtonTrigger={false}>
+            <BuildInfoDrawer>
               <DropdownMenuItem
-                closeOnClick={false}
-                className="py-1 text-xs text-muted-foreground"
+                value="build-info"
+                className={css({
+                  py: '1',
+                  textStyle: 'xs',
+                  color: 'fg.muted',
+                })}
               >
                 <BuildInfoVersion />
               </DropdownMenuItem>

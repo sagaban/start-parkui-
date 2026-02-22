@@ -1,21 +1,38 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 
-import { MAIN_NAV_LINKS, NavLinkItem } from '@/layout/app/main-nav-config';
+import { css } from 'styled-system/css';
+
+import { MAIN_NAV_LINKS, NavLinkItem } from '~/layout/app/main-nav-config';
 
 const HEIGHT = 'calc(64px + env(safe-area-inset-bottom))';
 
 export const MainNavMobile = () => {
   const { t } = useTranslation(['layout']);
   return (
-    <div className="md:hidden">
+    <div className={css({ md: { display: 'none' } })}>
       <div
         style={{
           height: HEIGHT,
         }}
       />
       <nav
-        className="fixed right-0 bottom-0 left-0 flex border-t border-t-neutral-200 bg-white px-4 pb-safe-bottom dark:border-t-neutral-800 dark:bg-neutral-900"
+        className={css({
+          position: 'fixed',
+          right: '0',
+          bottom: '0',
+          left: '0',
+          display: 'flex',
+          borderTopWidth: '1px',
+          borderTopColor: 'neutral.200',
+          bg: 'white',
+          px: '4',
+          pb: 'env(safe-area-inset-bottom)',
+          _dark: {
+            borderTopColor: 'neutral.800',
+            bg: 'neutral.900',
+          },
+        })}
         style={{ height: HEIGHT }}
       >
         {MAIN_NAV_LINKS.map(({ labelTranslationKey, ...item }) => (
@@ -38,11 +55,36 @@ const Item = ({
   return (
     <Link
       {...linkProps}
-      className="flex flex-1 flex-col items-center justify-center text-neutral-500 dark:text-neutral-400 [&.active]:text-primary"
+      className={css({
+        display: 'flex',
+        flex: '1',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        color: 'neutral.500',
+        _dark: { color: 'neutral.400' },
+        '&.active': { color: 'colorPalette.default' },
+      })}
     >
-      <Icon className="size-6 opacity-60 [.active_&]:hidden" />
-      <IconActive className="hidden size-6 [.active_&]:block" />
-      <span className="text-2xs font-medium">{children}</span>
+      <Icon
+        className={css({
+          w: '6',
+          h: '6',
+          opacity: 0.6,
+          '.active &': { display: 'none' },
+        })}
+      />
+      <IconActive
+        className={css({
+          display: 'none',
+          w: '6',
+          h: '6',
+          '.active &': { display: 'block' },
+        })}
+      />
+      <span className={css({ textStyle: '2xs', fontWeight: 'medium' })}>
+        {children}
+      </span>
     </Link>
   );
 };

@@ -1,5 +1,5 @@
-import { envServer } from '@/env/server';
-import { timingStore } from '@/server/timing-store';
+import { envServer } from '~/env/server';
+import { timingStore } from '~/server/timing-store';
 
 import { PrismaClient } from './generated/client';
 

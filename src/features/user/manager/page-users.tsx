@@ -5,12 +5,12 @@ import dayjs from 'dayjs';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { orpc } from '@/lib/orpc/client';
-import { cn } from '@/lib/tailwind/utils';
+import { orpc } from '~/lib/orpc/client';
+import { css, cx } from 'styled-system/css';
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import * as Avatar from '~/components/ui/avatar';
+import { Badge } from '~/components/ui/badge';
+import { Button } from '~/components/ui/button';
 import {
   DataList,
   DataListCell,
@@ -20,17 +20,17 @@ import {
   DataListRow,
   DataListRowResults,
   DataListText,
-} from '@/components/ui/datalist';
-import { ResponsiveIconButtonLink } from '@/components/ui/responsive-icon-button-link';
-import { SearchButton } from '@/components/ui/search-button';
-import { SearchInput } from '@/components/ui/search-input';
+} from '~/components/ui/datalist';
+import { ResponsiveIconButtonLink } from '~/components/ui/responsive-icon-button-link';
+import { SearchButton } from '~/components/ui/search-button';
+import { SearchInput } from '~/components/ui/search-input';
 
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/manager/page-layout';
+} from '~/layout/manager/page-layout';
 
 export const PageUsers = (props: { search: { searchTerm?: string } }) => {
   const { t } = useTranslation(['user']);
@@ -80,7 +80,7 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
         endActions={
           <ResponsiveIconButtonLink
             label={t('user:manager.list.newButton')}
-            variant="secondary"
+            variant="outline"
             size="sm"
             to="/manager/users/new"
           >
@@ -93,16 +93,16 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
         </PageLayoutTopBarTitle>
         <SearchButton
           {...searchInputProps}
-          className="-mx-2 md:hidden"
-          size="icon-sm"
+          className={css({ mx: '-2', md: { display: 'none' } })}
+          size="xs"
         />
         <SearchInput
           {...searchInputProps}
           size="sm"
-          className="max-w-2xs max-md:hidden"
+          className={css({ maxW: '2xs', mdDown: { display: 'none' } })}
         />
       </PageLayoutTopBar>
-      <PageLayoutContent className="pb-20">
+      <PageLayoutContent className={css({ pb: '20' })}>
         <DataList>
           {ui
             .match('pending', () => <DataListLoadingState />)
@@ -134,43 +134,55 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
                 )}
                 {items.map((item) => (
                   <DataListRow key={item.id} withHover>
-                    <DataListCell className="flex-none">
-                      <Avatar>
-                        <AvatarImage
+                    <DataListCell className={css({ flex: 'none' })}>
+                      <Avatar.Root>
+                        <Avatar.Image
                           src={item.image ?? undefined}
                           alt={item.name ?? ''}
                         />
-                        <AvatarFallback
-                          variant="boring"
-                          name={item.name ?? ''}
-                        />
-                      </Avatar>
+                        <Avatar.Fallback name={item.name ?? ''} />
+                      </Avatar.Root>
                     </DataListCell>
                     <DataListCell>
-                      <DataListText className="font-medium">
+                      <DataListText className={css({ fontWeight: 'medium' })}>
                         <Link to="/manager/users/$id" params={{ id: item.id }}>
                           {item.name}
-                          <span className="absolute inset-0" />
+                          <span
+                            className={css({
+                              position: 'absolute',
+                              inset: '0',
+                            })}
+                          />
                         </Link>
                       </DataListText>
-                      <DataListText className="text-xs text-muted-foreground">
+                      <DataListText
+                        className={css({ textStyle: 'xs', color: 'fg.muted' })}
+                      >
                         {item.email}
                       </DataListText>
                     </DataListCell>
-                    <DataListCell className="flex-[0.5] max-sm:hidden">
+                    <DataListCell
+                      className={css({
+                        flex: '0.5',
+                        smDown: { display: 'none' },
+                      })}
+                    >
                       <Badge
-                        variant={
-                          item.role === 'admin' ? 'default' : 'secondary'
-                        }
+                        variant={item.role === 'admin' ? 'solid' : 'outline'}
                       >
                         {item.role ?? '-'}
                       </Badge>
                     </DataListCell>
-                    <DataListCell className="flex-[0.5] max-sm:hidden">
+                    <DataListCell
+                      className={css({
+                        flex: '0.5',
+                        smDown: { display: 'none' },
+                      })}
+                    >
                       <DataListText
-                        className={cn(
-                          'text-xs text-muted-foreground',
-                          !item.onboardedAt && 'opacity-60'
+                        className={cx(
+                          css({ textStyle: 'xs', color: 'fg.muted' }),
+                          !item.onboardedAt && css({ opacity: '0.6' })
                         )}
                       >
                         {item.onboardedAt ? (
@@ -187,10 +199,10 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
                   </DataListRow>
                 ))}
                 <DataListRow>
-                  <DataListCell className="flex-none">
+                  <DataListCell className={css({ flex: 'none' })}>
                     <Button
                       size="xs"
-                      variant="secondary"
+                      variant="outline"
                       disabled={!usersQuery.hasNextPage}
                       onClick={() => usersQuery.fetchNextPage()}
                       loading={usersQuery.isFetchingNextPage}
@@ -199,7 +211,9 @@ export const PageUsers = (props: { search: { searchTerm?: string } }) => {
                     </Button>
                   </DataListCell>
                   <DataListCell>
-                    <DataListText className="text-xs text-muted-foreground">
+                    <DataListText
+                      className={css({ textStyle: 'xs', color: 'fg.muted' })}
+                    >
                       {t('user:manager.list.showing', {
                         count: items.length,
                         total,

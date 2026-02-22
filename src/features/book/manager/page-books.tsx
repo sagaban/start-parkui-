@@ -4,9 +4,9 @@ import { Link, useRouter } from '@tanstack/react-router';
 import { PlusIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { orpc } from '@/lib/orpc/client';
+import { orpc } from '~/lib/orpc/client';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '~/components/ui/button';
 import {
   DataList,
   DataListCell,
@@ -16,18 +16,20 @@ import {
   DataListRow,
   DataListRowResults,
   DataListText,
-} from '@/components/ui/datalist';
-import { ResponsiveIconButtonLink } from '@/components/ui/responsive-icon-button-link';
-import { SearchButton } from '@/components/ui/search-button';
-import { SearchInput } from '@/components/ui/search-input';
+} from '~/components/ui/datalist';
+import { ResponsiveIconButtonLink } from '~/components/ui/responsive-icon-button-link';
+import { SearchButton } from '~/components/ui/search-button';
+import { SearchInput } from '~/components/ui/search-input';
 
-import { BookCover } from '@/features/book/book-cover';
+import { css } from 'styled-system/css';
+
+import { BookCover } from '~/features/book/book-cover';
 import {
   PageLayout,
   PageLayoutContent,
   PageLayoutTopBar,
   PageLayoutTopBarTitle,
-} from '@/layout/manager/page-layout';
+} from '~/layout/manager/page-layout';
 
 export const PageBooks = (props: { search: { searchTerm?: string } }) => {
   const router = useRouter();
@@ -79,7 +81,7 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
         endActions={
           <ResponsiveIconButtonLink
             label={t('book:manager.new.title')}
-            variant="secondary"
+            variant="outline"
             size="sm"
             to="/manager/books/new"
           >
@@ -92,16 +94,16 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
         </PageLayoutTopBarTitle>
         <SearchButton
           {...searchInputProps}
-          className="-mx-2 md:hidden"
-          size="icon-sm"
+          className={css({ mx: '-2', md: { display: 'none' } })}
+          size="xs"
         />
         <SearchInput
           {...searchInputProps}
           size="sm"
-          className="max-w-2xs max-md:hidden"
+          className={css({ maxW: '2xs', mdDown: { display: 'none' } })}
         />
       </PageLayoutTopBar>
-      <PageLayoutContent className="pb-20">
+      <PageLayoutContent className={css({ pb: '20' })}>
         <DataList>
           {ui
             .match('pending', () => <DataListLoadingState />)
@@ -133,32 +135,49 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
                 )}
                 {items.map((item) => (
                   <DataListRow key={item.id} withHover>
-                    <DataListCell className="flex-none">
+                    <DataListCell className={css({ flex: 'none' })}>
                       <div aria-hidden>
                         <BookCover book={item} variant="tiny" />
                       </div>
                     </DataListCell>
                     <DataListCell>
-                      <DataListText className="font-medium">
+                      <DataListText className={css({ fontWeight: 'medium' })}>
                         <Link to="/manager/books/$id" params={{ id: item.id }}>
                           {item.title}
-                          <span className="absolute inset-0" />
+                          <span
+                            className={css({
+                              position: 'absolute',
+                              inset: '0',
+                            })}
+                          />
                         </Link>
                       </DataListText>
-                      <DataListText className="text-xs text-muted-foreground">
+                      <DataListText
+                        className={css({ textStyle: 'xs', color: 'fg.muted' })}
+                      >
                         {item.author}
                       </DataListText>
                     </DataListCell>
                     <DataListCell>
                       {item.genre && (
-                        <DataListText className="text-xs text-muted-foreground">
+                        <DataListText
+                          className={css({
+                            textStyle: 'xs',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {item.genre.name}
                         </DataListText>
                       )}
                     </DataListCell>
                     <DataListCell>
                       {item.publisher && (
-                        <DataListText className="text-xs text-muted-foreground">
+                        <DataListText
+                          className={css({
+                            textStyle: 'xs',
+                            color: 'fg.muted',
+                          })}
+                        >
                           {item.publisher}
                         </DataListText>
                       )}
@@ -166,10 +185,10 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
                   </DataListRow>
                 ))}
                 <DataListRow>
-                  <DataListCell className="flex-none">
+                  <DataListCell className={css({ flex: 'none' })}>
                     <Button
                       size="xs"
-                      variant="secondary"
+                      variant="outline"
                       disabled={!booksQuery.hasNextPage}
                       onClick={() => booksQuery.fetchNextPage()}
                       loading={booksQuery.isFetchingNextPage}
@@ -178,7 +197,9 @@ export const PageBooks = (props: { search: { searchTerm?: string } }) => {
                     </Button>
                   </DataListCell>
                   <DataListCell>
-                    <DataListText className="text-xs text-muted-foreground">
+                    <DataListText
+                      className={css({ textStyle: 'xs', color: 'fg.muted' })}
+                    >
                       {t('book:manager.list.showing', {
                         count: items.length,
                         total,

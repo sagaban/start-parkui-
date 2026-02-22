@@ -6,11 +6,13 @@ import {
   FormFieldController,
   FormFieldHelper,
   FormFieldLabel,
-} from '@/components/form';
+} from '~/components/form';
 
-import { authClient } from '@/features/auth/client';
-import { rolesNames } from '@/features/auth/permissions';
-import { FormFieldsUser } from '@/features/user/schema';
+import { css } from 'styled-system/css';
+
+import { authClient } from '~/features/auth/client';
+import { rolesNames } from '~/features/auth/permissions';
+import { FormFieldsUser } from '~/features/user/schema';
 
 export const FormUser = (props: { userId?: string }) => {
   const { t } = useTranslation(['user']);
@@ -19,7 +21,9 @@ export const FormUser = (props: { userId?: string }) => {
   const isCurrentUser = props.userId === session.data?.user.id;
 
   return (
-    <div className="flex flex-col gap-4">
+    <div
+      className={css({ display: 'flex', flexDirection: 'column', gap: '4' })}
+    >
       <FormField>
         <FormFieldLabel>{t('user:common.name.label')}</FormFieldLabel>
         <FormFieldController
@@ -40,8 +44,8 @@ export const FormUser = (props: { userId?: string }) => {
           control={form.control}
           name="role"
           disabled={isCurrentUser}
-          items={rolesNames.map((role) => ({
-            value: role,
+          options={rolesNames.map((role) => ({
+            id: role,
             label: role,
           }))}
         />

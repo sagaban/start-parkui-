@@ -12,18 +12,19 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { createServerFn } from '@tanstack/react-start';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from 'styled-system/css';
 
-import { getPageTitle } from '@/lib/get-page-title';
-import i18n, { syncLanguage } from '@/lib/i18n';
-import { AVAILABLE_LANGUAGES } from '@/lib/i18n/constants';
+import { getPageTitle } from '~/lib/get-page-title';
+import i18n, { syncLanguage } from '~/lib/i18n';
+import { AVAILABLE_LANGUAGES } from '~/lib/i18n/constants';
 
-import { PageError } from '@/components/errors/page-error';
+import { PageError } from '~/components/errors/page-error';
 
-import { MailDevDevtoolPanel } from '@/devtools/maildev';
-import { EnvHint } from '@/features/devtools/env-hint';
-import { Providers } from '@/providers';
-import { getUserLanguage } from '@/server/utils';
-import appCss from '@/styles/app.css?url';
+import { MailDevDevtoolPanel } from '~/devtools/maildev';
+import { EnvHint } from '~/features/devtools/env-hint';
+import { Providers } from '~/providers';
+import { getUserLanguage } from '~/server/utils';
+import appCss from '~/styles/app.css?url';
 
 const initSsrApp = createServerFn({ method: 'GET' }).handler(() => {
   return {
@@ -146,7 +147,13 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
       <head>
         <HeadContent />
       </head>
-      <body className="flex min-h-dvh flex-col">
+      <body
+        className={css({
+          display: 'flex',
+          minH: 'dvh',
+          flexDirection: 'column',
+        })}
+      >
         {children}
         <EnvHint />
         <Scripts />

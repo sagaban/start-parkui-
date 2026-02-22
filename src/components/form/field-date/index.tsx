@@ -1,16 +1,16 @@
-import { ComponentProps } from 'react';
+import type { ChangeEvent, ComponentProps } from 'react';
 
-import { useFormField } from '@/components/form/form-field';
-import { FormFieldContainer } from '@/components/form/form-field-container';
-import { useFormFieldController } from '@/components/form/form-field-controller/context';
-import { FormFieldError } from '@/components/form/form-field-error';
-import { FieldProps } from '@/components/form/types';
-import { DatePicker } from '@/components/ui/date-picker';
+import { useFormField } from '~/components/form/form-field';
+import { FormFieldContainer } from '~/components/form/form-field-container';
+import { useFormFieldController } from '~/components/form/form-field-controller/context';
+import { FormFieldError } from '~/components/form/form-field-error';
+import type { FieldProps } from '~/components/form/types';
+import { DatePicker } from '~/components/ui/date-picker';
 
 export const FieldDate = (
   props: FieldProps<
     {
-      containerProps?: React.ComponentProps<typeof FormFieldContainer>;
+      containerProps?: ComponentProps<typeof FormFieldContainer>;
     } & ComponentProps<typeof DatePicker>
   >
 ) => {
@@ -18,6 +18,7 @@ export const FieldDate = (
 
   const ctx = useFormField();
   const { field, fieldState } = useFormFieldController();
+
   return (
     <FormFieldContainer {...containerProps}>
       <DatePicker
@@ -26,7 +27,7 @@ export const FieldDate = (
         aria-describedby={ctx.describedBy(fieldState.invalid)}
         {...rest}
         {...field}
-        onChange={(e) => {
+        onChange={(e: ChangeEvent<HTMLInputElement>) => {
           field.onChange(e);
           rest.onChange?.(e);
         }}

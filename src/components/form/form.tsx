@@ -1,11 +1,12 @@
+import type { FormHTMLAttributes } from 'react';
 import {
-  FieldValues,
+  type FieldValues,
   FormProvider,
-  FormProviderProps,
-  SubmitHandler,
+  type FormProviderProps,
+  type SubmitHandler,
 } from 'react-hook-form';
-
-import { cn } from '@/lib/tailwind/utils';
+import type { FlexProps } from 'styled-system/jsx';
+import { Flex } from 'styled-system/jsx';
 
 type FormProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -31,24 +32,26 @@ export const Form = <TFieldValues extends FieldValues>({
     return <FormProvider {...props} />;
   }
 
+  const formProps: FlexProps & FormHTMLAttributes<HTMLFormElement> = {
+    as: 'form',
+    flex: '1',
+    direction: 'column',
+    className,
+    noValidate: true,
+    onSubmit(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (props.onSubmit) {
+        props.handleSubmit(props.onSubmit)(e);
+      } else {
+        console.warn('Missing onSubmit method on <Form>');
+      }
+    },
+  };
+
   return (
     <FormProvider {...props}>
-      <form
-        noValidate
-        onSubmit={(e) => {
-          e.preventDefault();
-          e.stopPropagation();
-
-          if (props.onSubmit) {
-            props.handleSubmit(props.onSubmit)(e);
-          } else {
-            console.warn('Missing onSubmit method on <Form>');
-          }
-        }}
-        className={cn('flex flex-1 flex-col', className)}
-      >
-        {props.children}
-      </form>
+      <Flex {...formProps}>{props.children}</Flex>
     </FormProvider>
   );
 };

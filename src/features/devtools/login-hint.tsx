@@ -1,10 +1,11 @@
-import { TerminalIcon } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
 
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { css } from 'styled-system/css';
 
-import { envClient } from '@/env/client';
-import { AUTH_EMAIL_OTP_MOCKED } from '@/features/auth/config';
+import * as Alert from '~/components/ui/alert';
+
+import { envClient } from '~/env/client';
+import { AUTH_EMAIL_OTP_MOCKED } from '~/features/auth/config';
 
 export const LoginEmailHint = () => {
   const form = useFormContext();
@@ -15,26 +16,43 @@ export const LoginEmailHint = () => {
   }
 
   return (
-    <Alert dir="ltr">
-      <TerminalIcon className="size-4" />
-      <AlertTitle>
-        {envClient.VITE_IS_DEMO ? 'Demo mode' : 'Dev mode'}
-      </AlertTitle>
-      <AlertDescription className="flex flex-wrap text-sm leading-4">
-        You can login with{' '}
-        <button
-          type="button"
-          className="cursor-pointer font-medium text-neutral-900 underline underline-offset-4 hover:no-underline dark:text-white"
-          onClick={() =>
-            form.setValue('email', mockedEmail, {
-              shouldValidate: true,
-            })
-          }
+    <Alert.Root dir="ltr">
+      <Alert.Indicator />
+      <Alert.Content>
+        <Alert.Title>
+          {envClient.VITE_IS_DEMO ? 'Demo mode' : 'Dev mode'}
+        </Alert.Title>
+        <Alert.Description
+          className={css({
+            display: 'flex',
+            flexWrap: 'wrap',
+            textStyle: 'sm',
+            lineHeight: '4',
+          })}
         >
-          {mockedEmail}
-        </button>
-      </AlertDescription>
-    </Alert>
+          You can login with{' '}
+          <button
+            type="button"
+            className={css({
+              cursor: 'pointer',
+              fontWeight: 'medium',
+              color: 'neutral.900',
+              textDecoration: 'underline',
+              textUnderlineOffset: '4px',
+              _hover: { textDecoration: 'none' },
+              _dark: { color: 'white' },
+            })}
+            onClick={() =>
+              form.setValue('email', mockedEmail, {
+                shouldValidate: true,
+              })
+            }
+          >
+            {mockedEmail}
+          </button>
+        </Alert.Description>
+      </Alert.Content>
+    </Alert.Root>
   );
 };
 
@@ -46,25 +64,37 @@ export const LoginEmailOtpHint = () => {
   }
 
   return (
-    <Alert dir="ltr">
-      <TerminalIcon className="size-4" />
-      <AlertTitle>
-        {envClient.VITE_IS_DEMO ? 'Demo mode' : 'Dev mode'}
-      </AlertTitle>
-      <AlertDescription className="flex text-sm leading-4">
-        Use the code{' '}
-        <button
-          type="button"
-          className="cursor-pointer font-medium text-neutral-900 underline underline-offset-4 hover:no-underline dark:text-white"
-          onClick={() =>
-            form.setValue('otp', AUTH_EMAIL_OTP_MOCKED, {
-              shouldValidate: true,
-            })
-          }
+    <Alert.Root dir="ltr">
+      <Alert.Indicator />
+      <Alert.Content>
+        <Alert.Title>
+          {envClient.VITE_IS_DEMO ? 'Demo mode' : 'Dev mode'}
+        </Alert.Title>
+        <Alert.Description
+          className={css({ display: 'flex', textStyle: 'sm', lineHeight: '4' })}
         >
-          {AUTH_EMAIL_OTP_MOCKED}
-        </button>
-      </AlertDescription>
-    </Alert>
+          Use the code{' '}
+          <button
+            type="button"
+            className={css({
+              cursor: 'pointer',
+              fontWeight: 'medium',
+              color: 'neutral.900',
+              textDecoration: 'underline',
+              textUnderlineOffset: '4px',
+              _hover: { textDecoration: 'none' },
+              _dark: { color: 'white' },
+            })}
+            onClick={() =>
+              form.setValue('otp', AUTH_EMAIL_OTP_MOCKED, {
+                shouldValidate: true,
+              })
+            }
+          >
+            {AUTH_EMAIL_OTP_MOCKED}
+          </button>
+        </Alert.Description>
+      </Alert.Content>
+    </Alert.Root>
   );
 };

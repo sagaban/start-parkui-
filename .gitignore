@@ -64,6 +64,10 @@ app.config.timestamp_*.js
 .tanstack
 .nitro
 
+# Panda
+styled-system
+styled-system-studio
+
 # vscode
 /.vscode/*
 !/.vscode/extensions.json

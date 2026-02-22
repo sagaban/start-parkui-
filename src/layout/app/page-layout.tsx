@@ -1,8 +1,8 @@
 import { ReactNode } from 'react';
 
-import { cn } from '@/lib/tailwind/utils';
+import { css, cx } from 'styled-system/css';
 
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { ScrollAreaComposite as ScrollArea } from '~/components/ui/scroll-area';
 
 export const PageLayoutContainer = (props: {
   children?: ReactNode;
@@ -10,8 +10,17 @@ export const PageLayoutContainer = (props: {
 }) => {
   return (
     <div
-      className={cn(
-        'mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col px-4',
+      className={cx(
+        css({
+          mx: 'auto',
+          display: 'flex',
+          w: 'full',
+          maxW: '4xl',
+          minW: '0',
+          flex: '1',
+          flexDirection: 'column',
+          px: '4',
+        }),
         props.className
       )}
     >
@@ -32,8 +41,28 @@ export const PageLayoutTopBar = (props: {
 }) => {
   return (
     <div
-      className={cn(
-        'z-10 flex min-w-0 flex-col items-center justify-end overflow-hidden border-b border-b-neutral-200 bg-white pt-safe-top md:-mt-px md:[--page-layout-topbar-height:48px] dark:border-b-neutral-800 dark:bg-neutral-900',
+      className={cx(
+        css({
+          zIndex: 10,
+          display: 'flex',
+          minW: '0',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'flex-end',
+          overflow: 'hidden',
+          borderBottomWidth: '1px',
+          borderBottomColor: 'neutral.200',
+          bg: 'white',
+          pt: 'env(safe-area-inset-top)',
+          md: {
+            mt: '-1px',
+            '--page-layout-topbar-height': '48px',
+          },
+          _dark: {
+            borderBottomColor: 'neutral.800',
+            bg: 'neutral.900',
+          },
+        }),
         props.className
       )}
       style={{
@@ -41,15 +70,45 @@ export const PageLayoutTopBar = (props: {
       }}
     >
       <PageLayoutContainer
-        className={cn('justify-end py-2', props.containerClassName)}
+        className={cx(
+          css({ justifyContent: 'flex-end', py: '2' }),
+          props.containerClassName
+        )}
       >
-        <div className="flex h-10 w-full min-w-0 items-center justify-center gap-4 pt-2">
+        <div
+          className={css({
+            display: 'flex',
+            h: '10',
+            w: 'full',
+            minW: '0',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '4',
+            pt: '2',
+          })}
+        >
           {!!props.startActions && (
-            <div className="flex items-center gap-2">{props.startActions}</div>
+            <div
+              className={css({
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2',
+              })}
+            >
+              {props.startActions}
+            </div>
           )}
-          <div className="min-w-0 flex-1">{props.children}</div>
+          <div className={css({ minW: '0', flex: '1' })}>{props.children}</div>
           {!!props.endActions && (
-            <div className="flex items-center gap-2">{props.endActions}</div>
+            <div
+              className={css({
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2',
+              })}
+            >
+              {props.endActions}
+            </div>
           )}
         </div>
       </PageLayoutContainer>
@@ -63,8 +122,14 @@ export const PageLayoutTopBarTitle = (props: {
 }) => {
   return (
     <h1
-      className={cn(
-        'min-w-0 truncate text-base font-medium md:text-sm',
+      className={cx(
+        css({
+          minW: '0',
+          truncate: true,
+          textStyle: 'base',
+          fontWeight: 'medium',
+          md: { textStyle: 'sm' },
+        }),
         props.className
       )}
     >
@@ -80,21 +145,38 @@ export const PageLayoutContent = (props: {
   containerClassName?: string;
 }) => {
   return (
-    <div className="relative flex flex-1 flex-col">
-      <div className="absolute inset-0">
-        <ScrollArea className="h-full">
-          <div className={cn('flex flex-1 flex-col', props.className)}>
+    <div
+      className={css({
+        position: 'relative',
+        display: 'flex',
+        flex: '1',
+        flexDirection: 'column',
+      })}
+    >
+      <div className={css({ position: 'absolute', inset: '0' })}>
+        <ScrollArea className={css({ h: 'full' })}>
+          <div
+            className={cx(
+              css({ display: 'flex', flex: '1', flexDirection: 'column' }),
+              props.className
+            )}
+          >
             {props.noContainer ? (
               props.children
             ) : (
               <PageLayoutContainer
-                className={cn('py-4', props.containerClassName)}
+                className={cx(css({ py: '4' }), props.containerClassName)}
               >
                 {props.children}
               </PageLayoutContainer>
             )}
           </div>
-          <div className="h-safe-bottom w-full" />
+          <div
+            className={css({
+              h: 'env(safe-area-inset-bottom)',
+              w: 'full',
+            })}
+          />
         </ScrollArea>
       </div>
     </div>
@@ -106,7 +188,12 @@ export const PageLayout = (props: {
   className?: string;
 }) => {
   return (
-    <div className={cn('flex flex-1 flex-col', props.className)}>
+    <div
+      className={cx(
+        css({ display: 'flex', flex: '1', flexDirection: 'column' }),
+        props.className
+      )}
+    >
       {props.children}
     </div>
   );

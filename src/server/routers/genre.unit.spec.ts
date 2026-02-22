@@ -1,13 +1,13 @@
 import { call } from '@orpc/server';
 import { describe, expect, it } from 'vitest';
 
-import genreRouter from '@/server/routers/genre';
+import genreRouter from '~/server/routers/genre';
 import {
   mockDb,
   mockGetSession,
   mockUser,
   mockUserHasPermission,
-} from '@/server/routers/test-utils';
+} from '~/server/routers/test-utils';
 
 const now = new Date();
 

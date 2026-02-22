@@ -1,1 +1,1 @@
-import '@/lib/dayjs/config';
+import '~/lib/dayjs/config';

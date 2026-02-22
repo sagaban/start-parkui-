@@ -1,4 +1,6 @@
-import { envClient } from '@/env/client';
+import { css } from 'styled-system/css';
+
+import { envClient } from '~/env/client';
 
 export const getEnvHintTitlePrefix = () => {
   if (envClient.VITE_ENV_EMOJI) return `${envClient.VITE_ENV_EMOJI} `;
@@ -13,11 +15,27 @@ export const EnvHint = () => {
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-[9999] border-t-4"
+      className={css({
+        pointerEvents: 'none',
+        position: 'fixed',
+        inset: '0',
+        zIndex: '9999',
+        borderTopWidth: '4px',
+      })}
       style={{ borderColor: envClient.VITE_ENV_COLOR }}
     >
       <p
-        className="fixed top-0 left-4 rounded-b-xs px-1 text-[0.6rem] font-bold text-black uppercase"
+        className={css({
+          position: 'fixed',
+          top: '0',
+          left: '4',
+          borderBottomRadius: 'xs',
+          px: '1',
+          fontSize: '[0.6rem]',
+          fontWeight: 'bold',
+          color: 'black',
+          textTransform: 'uppercase',
+        })}
         style={{
           background: envClient.VITE_ENV_COLOR,
         }}

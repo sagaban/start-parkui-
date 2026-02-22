@@ -1,59 +1,13 @@
-import { CalendarIcon } from 'lucide-react';
-import { ComponentProps } from 'react';
-import { useDisclosure } from 'react-use-disclosure';
+'use client';
 
-import { Calendar } from '@/components/ui/calendar';
-import { DateInput } from '@/components/ui/date-input';
-import { InputGroupButton } from '@/components/ui/input-group';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import type { ComponentProps } from 'react';
 
-type DatePickerProps = ComponentProps<typeof DateInput> & {
-  noCalendar?: boolean;
-  calendarProps?: Omit<
-    ComponentProps<typeof Calendar>,
-    'onSelect' | 'selected' | 'mode'
-  >;
-};
+import { Input } from '~/components/ui/input';
 
-export const DatePicker = ({
-  calendarProps,
-  noCalendar = false,
-  ...props
-}: DatePickerProps) => {
-  const datePicker = useDisclosure();
-
-  return (
-    <DateInput
-      {...props}
-      endAddon={
-        noCalendar ? null : (
-          <Popover
-            open={datePicker.isOpen}
-            onOpenChange={(open) => datePicker.toggle(open)}
-          >
-            <PopoverTrigger render={<InputGroupButton size="icon-xs" />}>
-              <CalendarIcon />
-            </PopoverTrigger>
-            <PopoverContent className="w-auto p-0" align="start">
-              <Calendar
-                mode="single"
-                selected={props.value ?? undefined}
-                onSelect={(date) => {
-                  props.onChange?.(date ?? null);
-                  datePicker.close();
-                }}
-                defaultMonth={props.value ?? undefined}
-                autoFocus
-                {...calendarProps}
-              />
-            </PopoverContent>
-          </Popover>
-        )
-      }
-    />
-  );
+/**
+ * Minimal date picker wrapper (native input type="date").
+ * Replace with Park UI Date Picker for full UX: https://park-ui.com
+ */
+export const DatePicker = (props: ComponentProps<typeof Input>) => {
+  return <Input type="date" {...props} />;
 };

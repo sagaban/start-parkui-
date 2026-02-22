@@ -1,10 +1,14 @@
 import { ReactNode } from 'react';
+import { css } from 'styled-system/css';
 
-import { NavSidebar } from '@/layout/manager/nav-sidebar';
+import { NavSidebar } from '~/layout/manager/nav-sidebar';
 
 export const Layout = (props: { children?: ReactNode }) => {
   return (
-    <div className="flex flex-1 flex-col" data-testid="layout-manager">
+    <div
+      className={css({ display: 'flex', flex: '1', flexDirection: 'column' })}
+      data-testid="layout-manager"
+    >
       <NavSidebar>{props.children}</NavSidebar>
     </div>
   );

@@ -1,16 +1,16 @@
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
-import { useFormField } from '@/components/form/form-field';
-import { FormFieldContainer } from '@/components/form/form-field-container';
-import { useFormFieldController } from '@/components/form/form-field-controller/context';
-import { FormFieldError } from '@/components/form/form-field-error';
-import { FieldProps } from '@/components/form/types';
-import { Input } from '@/components/ui/input';
+import { useFormField } from '~/components/form/form-field';
+import { FormFieldContainer } from '~/components/form/form-field-container';
+import { useFormFieldController } from '~/components/form/form-field-controller/context';
+import { FormFieldError } from '~/components/form/form-field-error';
+import type { FieldProps } from '~/components/form/types';
+import { Input } from '~/components/ui/input';
 
 export const FieldText = (
   props: FieldProps<
     {
-      containerProps?: React.ComponentProps<typeof FormFieldContainer>;
+      containerProps?: ComponentProps<typeof FormFieldContainer>;
     } & ComponentProps<typeof Input>
   >
 ) => {
@@ -26,8 +26,8 @@ export const FieldText = (
         id={ctx.id}
         aria-invalid={fieldState.invalid ? true : undefined}
         aria-describedby={ctx.describedBy(fieldState.invalid)}
-        {...rest}
         {...field}
+        {...rest}
         onChange={(e) => {
           field.onChange(e);
           rest.onChange?.(e);

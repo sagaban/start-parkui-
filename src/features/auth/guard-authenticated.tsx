@@ -1,12 +1,14 @@
 import { useRouter } from '@tanstack/react-router';
 import { ReactNode } from 'react';
 
-import { PageError } from '@/components/errors/page-error';
-import { Spinner } from '@/components/ui/spinner';
+import { css } from 'styled-system/css';
 
-import { authClient } from '@/features/auth/client';
-import { PageOnboarding } from '@/features/auth/page-onboarding';
-import { Permission, Role } from '@/features/auth/permissions';
+import { PageError } from '~/components/errors/page-error';
+import { Spinner } from '~/components/ui/spinner';
+
+import { authClient } from '~/features/auth/client';
+import { PageOnboarding } from '~/features/auth/page-onboarding';
+import { Permission, Role } from '~/features/auth/permissions';
 
 export const GuardAuthenticated = ({
   children,
@@ -19,7 +21,18 @@ export const GuardAuthenticated = ({
   const router = useRouter();
 
   if (session.isPending) {
-    return <Spinner full className="opacity-60" />;
+    return (
+      <div
+        className={css({
+          display: 'flex',
+          flex: '1',
+          alignItems: 'center',
+          justifyContent: 'center',
+        })}
+      >
+        <Spinner className={css({ opacity: '0.6' })} />
+      </div>
+    );
   }
 
   if (session.error && session.error.status > 0) {

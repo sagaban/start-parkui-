@@ -1,11 +1,12 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useEffect } from 'react';
+import { css } from 'styled-system/css';
 
-import { PageError } from '@/components/errors/page-error';
-import { Spinner } from '@/components/ui/spinner';
+import { PageError } from '~/components/errors/page-error';
+import { Spinner } from '~/components/ui/spinner';
 
-import { authClient } from '@/features/auth/client';
+import { authClient } from '~/features/auth/client';
 
 export const PageLogout = () => {
   const navigate = useNavigate();
@@ -33,5 +34,16 @@ export const PageLogout = () => {
     return <PageError type="unknown-auth-error" />;
   }
 
-  return <Spinner full />;
+  return (
+    <div
+      className={css({
+        display: 'flex',
+        flex: '1',
+        alignItems: 'center',
+        justifyContent: 'center',
+      })}
+    >
+      <Spinner />
+    </div>
+  );
 };

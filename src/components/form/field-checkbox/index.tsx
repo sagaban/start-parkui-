@@ -1,17 +1,17 @@
-import { ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
-import { FormFieldError } from '@/components/form';
-import { useFormField } from '@/components/form/form-field';
-import { FormFieldContainer } from '@/components/form/form-field-container';
-import { useFormFieldController } from '@/components/form/form-field-controller/context';
-import { FieldProps } from '@/components/form/types';
-import { Checkbox } from '@/components/ui/checkbox';
+import { useFormField } from '~/components/form/form-field';
+import { FormFieldContainer } from '~/components/form/form-field-container';
+import { useFormFieldController } from '~/components/form/form-field-controller/context';
+import { FormFieldError } from '~/components/form/form-field-error';
+import type { FieldProps } from '~/components/form/types';
+import { Checkbox } from '~/components/ui/checkbox';
 
 export const FieldCheckbox = (
   props: FieldProps<
     {
-      containerProps?: React.ComponentProps<typeof FormFieldContainer>;
-    } & ComponentProps<typeof Checkbox>
+      containerProps?: ComponentProps<typeof FormFieldContainer>;
+    } & ComponentProps<typeof Checkbox.Root>
   >
 ) => {
   const { containerProps, ...rest } = props;
@@ -24,7 +24,7 @@ export const FieldCheckbox = (
 
   return (
     <FormFieldContainer {...containerProps}>
-      <Checkbox
+      <Checkbox.Root
         id={ctx.id}
         aria-invalid={fieldState.invalid ? true : undefined}
         aria-describedby={ctx.describedBy(fieldState.invalid)}
@@ -32,7 +32,13 @@ export const FieldCheckbox = (
         onCheckedChange={onChange}
         {...rest}
         {...field}
-      />
+      >
+        <Checkbox.Control />
+        <Checkbox.Indicator />
+        {rest.children != null && (
+          <Checkbox.Label>{rest.children}</Checkbox.Label>
+        )}
+      </Checkbox.Root>
       <FormFieldError />
     </FormFieldContainer>
   );

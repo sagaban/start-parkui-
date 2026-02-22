@@ -1,14 +1,19 @@
 import { ComponentProps, ReactNode } from 'react';
+import { css } from 'styled-system/css';
 import { match } from 'ts-pattern';
 
-import { cn } from '@/lib/tailwind/utils';
-import { useIsMobile } from '@/hooks/use-mobile';
+import { useIsMobile } from '~/hooks/use-mobile';
 
-import { ButtonLink } from '@/components/ui/button-link';
+import { ButtonLink } from '~/components/ui/button-link';
+import { Span } from '~/components/ui/span';
+
+type ButtonSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg';
+
+const srOnlyClass = css({ srOnly: true });
 
 export const ResponsiveIconButtonLink = ({
   label,
-  size,
+  size = 'default',
   breakpoint,
   children,
   ...props
@@ -19,18 +24,17 @@ export const ResponsiveIconButtonLink = ({
   breakpoint?: number;
 }) => {
   const isMobile = useIsMobile(breakpoint);
-  const buttonIconSize = match(size)
-    .with('default', undefined, () => 'icon' as const)
-    .with('xs', () => 'icon-xs' as const)
-    .with('sm', () => 'icon-sm' as const)
-    .with('lg', () => 'icon-lg' as const)
+  const buttonSize: ButtonSize = match(size)
+    .with('xs', () => (isMobile ? '2xs' : 'xs'))
+    .with('sm', () => (isMobile ? 'xs' : 'sm'))
+    .with('default', () => (isMobile ? 'sm' : 'md'))
+    .with('lg', () => (isMobile ? 'md' : 'lg'))
     .exhaustive();
-  const buttonSize = isMobile ? buttonIconSize : size;
 
   return (
     <ButtonLink size={buttonSize} {...props}>
       {children}
-      <span className={cn(isMobile && 'sr-only')}>{label}</span>
+      <Span className={isMobile ? srOnlyClass : undefined}>{label}</Span>
     </ButtonLink>
   );
 };

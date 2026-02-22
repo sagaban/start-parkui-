@@ -1,137 +1,117 @@
-import { type ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
-import { useIsMobile } from '@/hooks/use-mobile';
+import * as Dialog from './dialog';
+import * as Drawer from './drawer';
 
-import {
-  Dialog,
-  DialogBody,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogOverlay,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-import {
-  Drawer,
-  DrawerBody,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerOverlay,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-} from '@/components/ui/drawer';
+import { useIsMobile } from '~/hooks/use-mobile';
 
 const BREAKPOINT = 640;
 
-export const ResponsiveDrawer = ({
-  ...props
-}: Overwrite<ComponentProps<typeof Dialog>, ComponentProps<typeof Drawer>>) =>
-  useIsMobile(BREAKPOINT) ? <Drawer {...props} /> : <Dialog {...props} />;
+type DrawerRootProps = ComponentProps<typeof Drawer.Root>;
+type DialogRootProps = ComponentProps<typeof Dialog.Root>;
 
-export const ResponsiveDrawerTrigger = ({
-  ...props
-}: ComponentProps<typeof DrawerTrigger | typeof DialogTrigger>) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerTrigger {...props} />
-  ) : (
-    <DialogTrigger {...props} />
-  );
+export const ResponsiveDrawer = (props: DrawerRootProps) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  if (isMobile) {
+    return <Drawer.Root {...props} />;
+  }
+  const { placement: _placement, ...dialogProps } = props;
+  return <Dialog.Root {...(dialogProps as DialogRootProps)} />;
+};
 
-export const ResponsiveDrawerPortal = (
-  props: ComponentProps<typeof DrawerPortal | typeof DialogPortal>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerPortal {...props} />
+export const ResponsiveDrawerTrigger = (
+  props: ComponentProps<typeof Drawer.Trigger>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? (
+    <Drawer.Trigger {...props} />
   ) : (
-    <DialogPortal {...props} />
+    <Dialog.Trigger {...props} />
   );
+};
 
 export const ResponsiveDrawerClose = (
-  props: ComponentProps<typeof DrawerClose | typeof DialogClose>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerClose {...props} />
+  props: ComponentProps<typeof Drawer.CloseTrigger>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? (
+    <Drawer.CloseTrigger {...props} />
   ) : (
-    <DialogClose {...props} />
+    <Dialog.CloseTrigger {...props} />
   );
+};
 
-export const ResponsiveDrawerOverlay = (
-  props: ComponentProps<typeof DrawerOverlay | typeof DialogOverlay>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerOverlay {...props} />
-  ) : (
-    <DialogOverlay {...props} />
-  );
+export const ResponsiveDrawerContent = (
+  props: ComponentProps<typeof Drawer.Content> & {
+    hideCloseButton?: boolean;
+    children?: ReactNode;
+  }
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  const { hideCloseButton, children, ...contentProps } = props;
 
-export const ResponsiveDrawerContent = ({
-  hideCloseButton,
-  ...props
-}: Omit<
-  ComponentProps<typeof DialogContent | typeof DrawerContent>,
-  'render' | 'className'
-> & {
-  // `className` and `render` types are not compatible
-  render?: React.ReactElement;
-  className?: string;
-  // Only for DialogContent
-  hideCloseButton?: boolean;
-}) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerContent {...props} />
-  ) : (
-    <DialogContent hideCloseButton={hideCloseButton} {...props} />
+  if (isMobile) {
+    return (
+      <>
+        <Drawer.Backdrop />
+        <Drawer.Positioner>
+          <Drawer.Content {...contentProps}>
+            {!hideCloseButton && <Drawer.CloseTrigger />}
+            {children}
+          </Drawer.Content>
+        </Drawer.Positioner>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Dialog.Backdrop />
+      <Dialog.Positioner>
+        <Dialog.Content {...contentProps}>
+          {!hideCloseButton && <Dialog.CloseTrigger />}
+          {children}
+        </Dialog.Content>
+      </Dialog.Positioner>
+    </>
   );
+};
 
 export const ResponsiveDrawerHeader = (
-  props: ComponentProps<typeof DrawerHeader | typeof DialogHeader>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerHeader {...props} />
-  ) : (
-    <DialogHeader {...props} />
-  );
+  props: ComponentProps<typeof Drawer.Header>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? <Drawer.Header {...props} /> : <Dialog.Header {...props} />;
+};
 
 export const ResponsiveDrawerBody = (
-  props: ComponentProps<typeof DrawerBody | typeof DialogBody>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerBody {...props} />
-  ) : (
-    <DialogBody {...props} />
-  );
+  props: ComponentProps<typeof Drawer.Body>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? <Drawer.Body {...props} /> : <Dialog.Body {...props} />;
+};
 
 export const ResponsiveDrawerFooter = (
-  props: ComponentProps<typeof DrawerFooter | typeof DialogFooter>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerFooter {...props} />
-  ) : (
-    <DialogFooter {...props} />
-  );
+  props: ComponentProps<typeof Drawer.Footer>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? <Drawer.Footer {...props} /> : <Dialog.Footer {...props} />;
+};
 
 export const ResponsiveDrawerTitle = (
-  props: ComponentProps<typeof DrawerTitle | typeof DialogTitle>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerTitle {...props} />
-  ) : (
-    <DialogTitle {...props} />
-  );
+  props: ComponentProps<typeof Drawer.Title>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? <Drawer.Title {...props} /> : <Dialog.Title {...props} />;
+};
 
 export const ResponsiveDrawerDescription = (
-  props: ComponentProps<typeof DrawerDescription | typeof DialogDescription>
-) =>
-  useIsMobile(BREAKPOINT) ? (
-    <DrawerDescription {...props} />
+  props: ComponentProps<typeof Drawer.Description>
+) => {
+  const isMobile = useIsMobile(BREAKPOINT);
+  return isMobile ? (
+    <Drawer.Description {...props} />
   ) : (
-    <DialogDescription {...props} />
+    <Dialog.Description {...props} />
   );
+};

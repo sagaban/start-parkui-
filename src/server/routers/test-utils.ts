@@ -10,7 +10,7 @@ export const mockUserHasPermission = hoisted.mockUserHasPermission;
 
 import type { Mock } from 'vitest';
 
-import type { PrismaClient } from '@/server/db/generated/client';
+import type { PrismaClient } from '~/server/db/generated/client';
 
 type ModelKeys = {
   [K in keyof PrismaClient]: PrismaClient[K] extends { findMany: unknown }

@@ -5,20 +5,22 @@ import { SubmitHandler, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
+import { css } from 'styled-system/css';
+
 import {
   Form,
   FormField,
   FormFieldController,
   FormFieldLabel,
-} from '@/components/form';
-import { Button } from '@/components/ui/button';
+} from '~/components/form';
+import { Button } from '~/components/ui/button';
 
-import { envClient } from '@/env/client';
-import { authClient } from '@/features/auth/client';
-import { AUTH_SIGNUP_ENABLED } from '@/features/auth/config';
-import { useMascot } from '@/features/auth/mascot';
-import { FormFieldsLogin, zFormFieldsLogin } from '@/features/auth/schema';
-import { LoginEmailHint } from '@/features/devtools/login-hint';
+import { envClient } from '~/env/client';
+import { authClient } from '~/features/auth/client';
+import { AUTH_SIGNUP_ENABLED } from '~/features/auth/config';
+import { useMascot } from '~/features/auth/mascot';
+import { FormFieldsLogin, zFormFieldsLogin } from '~/features/auth/schema';
+import { LoginEmailHint } from '~/features/devtools/login-hint';
 
 const I18N_KEY_PAGE_PREFIX = AUTH_SIGNUP_ENABLED
   ? ('auth:pageLoginWithSignUp' as const)
@@ -103,19 +105,37 @@ export default function PageLogin({
   };
 
   return (
-    <Form {...form} onSubmit={submitHandler} className="flex flex-col gap-6">
-      <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-2xl font-bold">
+    <Form
+      {...form}
+      onSubmit={submitHandler}
+      className={css({ display: 'flex', flexDirection: 'column', gap: '6' })}
+    >
+      <div
+        className={css({
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '2',
+          textAlign: 'center',
+        })}
+      >
+        <h1 className={css({ textStyle: '2xl', fontWeight: 'bold' })}>
           {t(`${I18N_KEY_PAGE_PREFIX}.title`)}
         </h1>
-        <p className="text-sm text-balance text-muted-foreground">
+        <p
+          className={css({
+            textStyle: 'sm',
+            textWrap: 'balance',
+            color: 'fg.muted',
+          })}
+        >
           {t(`${I18N_KEY_PAGE_PREFIX}.description`)}
         </p>
       </div>
-      <div className="grid gap-6">
-        <div className="grid gap-4">
+      <div className={css({ display: 'grid', gap: '6' })}>
+        <div className={css({ display: 'grid', gap: '4' })}>
           <FormField>
-            <FormFieldLabel className="sr-only">
+            <FormFieldLabel className={css({ srOnly: true })}>
               {t('auth:common.email.label')}
             </FormFieldLabel>
             <FormFieldController
@@ -130,20 +150,45 @@ export default function PageLogin({
             loading={form.formState.isSubmitting}
             type="submit"
             size="lg"
-            className="w-full"
+            className={css({ w: 'full' })}
           >
             {t(`${I18N_KEY_PAGE_PREFIX}.loginWithEmail`)}
           </Button>
           <LoginEmailHint />
         </div>
-        <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
-          <span className="relative z-10 bg-background px-2 text-muted-foreground">
+        <div
+          className={css({
+            position: 'relative',
+            textAlign: 'center',
+            textStyle: 'sm',
+            _after: {
+              content: '""',
+              position: 'absolute',
+              inset: '0',
+              top: '1/2',
+              zIndex: '0',
+              display: 'flex',
+              alignItems: 'center',
+              borderTopWidth: '1px',
+              borderColor: 'border',
+            },
+          })}
+        >
+          <span
+            className={css({
+              position: 'relative',
+              zIndex: '10',
+              bg: 'background',
+              px: '2',
+              color: 'fg.muted',
+            })}
+          >
             {t(`${I18N_KEY_PAGE_PREFIX}.spacer`)}
           </span>
         </div>
         <Button
-          className="w-full"
-          variant="secondary"
+          className={css({ w: 'full' })}
+          variant="outline"
           disabled={envClient.VITE_IS_DEMO}
           loading={
             social.variables === 'github' &&

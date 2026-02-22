@@ -1,48 +1,65 @@
-import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
+'use client';
+import { Popover as ArkPopover } from '@ark-ui/react/popover';
+import { Portal } from '@ark-ui/react/portal';
 import * as React from 'react';
+import { css, cx } from 'styled-system/css';
 
-import { cn } from '@/lib/tailwind/utils';
-
-function Popover(props: PopoverPrimitive.Root.Props) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+function Popover(props: React.ComponentProps<typeof ArkPopover.Root>) {
+  return <ArkPopover.Root data-slot="popover" {...props} />;
 }
 
-function PopoverTrigger(props: PopoverPrimitive.Trigger.Props) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />;
+function PopoverTrigger(
+  props: React.ComponentProps<typeof ArkPopover.Trigger>
+) {
+  return <ArkPopover.Trigger data-slot="popover-trigger" {...props} />;
 }
 
 function PopoverContent({
   className,
-  align = 'center',
-  alignOffset = 0,
-  side = 'bottom',
-  sideOffset = 4,
+  children,
+  portalled = true,
+  portalRef,
   ...props
-}: PopoverPrimitive.Popup.Props &
-  Pick<
-    PopoverPrimitive.Positioner.Props,
-    'align' | 'alignOffset' | 'side' | 'sideOffset'
-  >) {
+}: React.ComponentProps<typeof ArkPopover.Content> & {
+  portalled?: boolean;
+  portalRef?: React.RefObject<HTMLElement | null>;
+}) {
   return (
-    <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Positioner
-        align={align}
-        alignOffset={alignOffset}
-        side={side}
-        sideOffset={sideOffset}
-        className="isolate z-50"
-      >
-        <PopoverPrimitive.Popup
+    <Portal disabled={!portalled} container={portalRef}>
+      <ArkPopover.Positioner>
+        <ArkPopover.Content
           data-slot="popover-content"
-          className={cn(
-            'z-50 flex w-72 origin-(--transform-origin) flex-col gap-4 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2',
+          className={cx(
+            css({
+              display: 'flex',
+              w: '72',
+              flexDirection: 'column',
+              gap: '4',
+              borderRadius: 'l2',
+              bg: 'gray.surface.bg',
+              p: '4',
+              textStyle: 'sm',
+              color: 'fg.default',
+              shadow: 'md',
+              borderWidth: '1px',
+              borderColor: 'gray.surface.border',
+              _open: {
+                animationStyle: 'scale-fade-in',
+                animationDuration: 'fast',
+              },
+              _closed: {
+                animationStyle: 'scale-fade-out',
+                animationDuration: 'faster',
+              },
+            }),
             className
           )}
-          initialFocus
           {...props}
-        />
-      </PopoverPrimitive.Positioner>
-    </PopoverPrimitive.Portal>
+        >
+          {children}
+        </ArkPopover.Content>
+      </ArkPopover.Positioner>
+    </Portal>
   );
 }
 
@@ -50,30 +67,37 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="popover-header"
-      className={cn('flex flex-col gap-1 text-sm', className)}
+      className={cx(
+        css({
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '1',
+          textStyle: 'sm',
+        }),
+        className
+      )}
       {...props}
     />
   );
 }
 
-function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+function PopoverTitle(props: React.ComponentProps<typeof ArkPopover.Title>) {
   return (
-    <PopoverPrimitive.Title
+    <ArkPopover.Title
       data-slot="popover-title"
-      className={cn('font-medium', className)}
+      className={css({ fontWeight: 'medium' })}
       {...props}
     />
   );
 }
 
-function PopoverDescription({
-  className,
-  ...props
-}: PopoverPrimitive.Description.Props) {
+function PopoverDescription(
+  props: React.ComponentProps<typeof ArkPopover.Description>
+) {
   return (
-    <PopoverPrimitive.Description
+    <ArkPopover.Description
       data-slot="popover-description"
-      className={cn('text-muted-foreground', className)}
+      className={css({ color: 'fg.muted' })}
       {...props}
     />
   );

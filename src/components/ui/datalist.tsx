@@ -1,11 +1,10 @@
 import { CircleAlertIcon, LucideRefreshCw, XIcon } from 'lucide-react';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css, cx } from 'styled-system/css';
 
-import { cn } from '@/lib/tailwind/utils';
-
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '~/components/ui/button';
+import { Skeleton } from '~/components/ui/skeleton';
 
 export const DataList = ({
   className = '',
@@ -13,8 +12,18 @@ export const DataList = ({
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cn(
-        'relative flex w-full flex-col overflow-x-auto overflow-y-hidden rounded-sm border bg-white dark:bg-neutral-900',
+      className={cx(
+        css({
+          position: 'relative',
+          display: 'flex',
+          w: 'full',
+          flexDir: 'column',
+          overflowX: 'auto',
+          overflowY: 'hidden',
+          rounded: 'sm',
+          borderWidth: '1px',
+          bg: 'bg.default',
+        }),
         className
       )}
       {...props}
@@ -29,9 +38,20 @@ export const DataListRow = ({
 }: React.HTMLAttributes<HTMLDivElement> & { withHover?: boolean }) => {
   return (
     <div
-      className={cn(
-        'relative flex min-w-0 border-b px-1.5 transition duration-200 last:border-none',
-        withHover && 'hover:bg-neutral-50 dark:hover:bg-white/5',
+      className={cx(
+        css({
+          position: 'relative',
+          display: 'flex',
+          minW: '0',
+          borderBottomWidth: '1px',
+          px: '1.5',
+          transition: 'colors',
+          transitionDuration: '200ms',
+          _last: { borderBottomWidth: '0' },
+          ...(withHover && {
+            _hover: { bg: 'bg.subtle' },
+          }),
+        }),
         className
       )}
       {...props}
@@ -45,8 +65,17 @@ export const DataListCell = ({
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cn(
-        'flex min-w-0 flex-1 flex-col items-start justify-center px-1.5 py-2',
+      className={cx(
+        css({
+          display: 'flex',
+          minW: '0',
+          flex: '1',
+          flexDir: 'column',
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+          px: '1.5',
+          py: '2',
+        }),
         className
       )}
       {...props}
@@ -60,7 +89,14 @@ export const DataListTextHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
     <div
-      className={cn('text-xs font-medium text-muted-foreground', className)}
+      className={cx(
+        css({
+          textStyle: 'xs',
+          fontWeight: 'medium',
+          color: 'fg.muted',
+        }),
+        className
+      )}
       {...props}
     />
   );
@@ -71,7 +107,13 @@ export const DataListText = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => {
   return (
-    <div className={cn('max-w-full truncate text-sm', className)} {...props} />
+    <div
+      className={cx(
+        css({ maxW: 'full', truncate: true, textStyle: 'sm' }),
+        className
+      )}
+      {...props}
+    />
   );
 };
 
@@ -81,9 +123,17 @@ export const DataListLoadingState = () => {
       {[1, 0.75, 0.5].map((opacity) => (
         <DataListRow key={opacity} style={{ opacity }}>
           <DataListCell>
-            <div className="flex w-full flex-col gap-2 p-2">
-              <Skeleton className="h-2 w-1/3" />
-              <Skeleton className="h-2 w-1/5" />
+            <div
+              className={css({
+                display: 'flex',
+                w: 'full',
+                flexDir: 'column',
+                gap: '2',
+                p: '2',
+              })}
+            >
+              <Skeleton height="2" width="1/3" />
+              <Skeleton height="2" width="1/5" />
             </div>
           </DataListCell>
         </DataListRow>
@@ -103,8 +153,17 @@ export const DataListEmptyState = ({
 }) => {
   const { t } = useTranslation(['components']);
   return (
-    <DataListRow className={cn('flex-1', className)}>
-      <DataListCell className="flex-1 items-center justify-center py-4 text-sm text-muted-foreground">
+    <DataListRow className={cx(css({ flex: '1' }), className)}>
+      <DataListCell
+        className={css({
+          flex: '1',
+          alignItems: 'center',
+          justifyContent: 'center',
+          py: '4',
+          textStyle: 'sm',
+          color: 'fg.muted',
+        })}
+      >
         {searchTerm ? (
           <div>
             {t('components:datalist.noResultsTitle', {
@@ -132,17 +191,50 @@ export const DataListErrorState = ({
 }) => {
   const { t } = useTranslation(['components']);
   return (
-    <DataListRow className={cn('flex-1', className)}>
-      <DataListCell className="flex flex-col items-center justify-center py-4 text-center">
-        <div className="flex w-full items-center justify-center gap-2 text-sm font-medium">
-          <CircleAlertIcon className="size-4 text-muted-foreground" />
+    <DataListRow className={cx(css({ flex: '1' }), className)}>
+      <DataListCell
+        className={css({
+          display: 'flex',
+          flexDir: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          py: '4',
+          textAlign: 'center',
+        })}
+      >
+        <div
+          className={css({
+            display: 'flex',
+            w: 'full',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '2',
+            textStyle: 'sm',
+            fontWeight: 'medium',
+          })}
+        >
+          <CircleAlertIcon
+            className={css({ width: '4', height: '4', color: 'fg.muted' })}
+          />
           {title ?? t('components:datalist.errorTitle')}
         </div>
         {(children || retry) && (
-          <div className="flex w-full flex-col items-center gap-x-2 gap-y-1 text-muted-foreground">
-            {!!children && <div className="text-sm">{children}</div>}
+          <div
+            className={css({
+              display: 'flex',
+              w: 'full',
+              flexDir: 'column',
+              alignItems: 'center',
+              columnGap: '2',
+              rowGap: '1',
+              color: 'fg.muted',
+            })}
+          >
+            {!!children && (
+              <div className={css({ textStyle: 'sm' })}>{children}</div>
+            )}
             {!!retry && (
-              <Button variant="ghost" size="sm" onClick={retry}>
+              <Button variant="plain" size="sm" onClick={retry}>
                 <LucideRefreshCw />
                 {t('components:datalist.retry')}
               </Button>
@@ -163,15 +255,24 @@ export const DataListRowResults = (props: {
   const { t } = useTranslation(['components']);
 
   return (
-    <DataListRow className={cn(props.className)}>
-      <DataListCell className="py-1 pr-0">
-        <div className="flex w-full items-center gap-1">
-          <DataListText className="flex-1 text-xs text-muted-foreground">
+    <DataListRow className={cx(props.className)}>
+      <DataListCell className={css({ py: '1', pr: '0' })}>
+        <div
+          className={css({
+            display: 'flex',
+            w: 'full',
+            alignItems: 'center',
+            gap: '1',
+          })}
+        >
+          <DataListText
+            className={css({ flex: '1', textStyle: 'xs', color: 'fg.muted' })}
+          >
             {props.children}
           </DataListText>
           {!!props.withClearButton && (
             <Button
-              variant="ghost"
+              variant="plain"
               size="xs"
               onClick={() => {
                 props.onClear?.();

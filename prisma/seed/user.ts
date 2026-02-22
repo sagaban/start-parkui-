@@ -1,6 +1,6 @@
 import { faker } from '@faker-js/faker';
 
-import { db } from '@/server/db';
+import { db } from '~/server/db';
 
 import { emphasis } from './_utils';
 

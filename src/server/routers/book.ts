@@ -1,9 +1,9 @@
 import { ORPCError } from '@orpc/client';
 import { z } from 'zod';
 
-import { zBook, zFormFieldsBook } from '@/features/book/schema';
-import { Prisma } from '@/server/db/generated/client';
-import { protectedProcedure } from '@/server/orpc';
+import { zBook, zFormFieldsBook } from '~/features/book/schema';
+import { Prisma } from '~/server/db/generated/client';
+import { protectedProcedure } from '~/server/orpc';
 
 const tags = ['books'];
 

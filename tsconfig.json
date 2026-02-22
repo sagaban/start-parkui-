@@ -10,15 +10,17 @@
     "noImplicitAny": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "~/*": ["./src/*"]
     },
     "typeRoots": ["node_modules/@types", "src/types"],
     "plugins": [
       {
         "name": "ts-plugin-sort-import-suggestions",
-        "moveUpPatterns": ["@/", "\\.{1,2}/"],
+        "moveUpPatterns": ["~/", "@/", "\\.{1,2}/"],
         "moveDownPatterns": ["lucide-react", "@react-email"]
       }
     ]
-  }
+  },
+  "include": ["src", "styled-system", "panda.config.ts"]
 }

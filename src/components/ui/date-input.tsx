@@ -6,9 +6,9 @@ import {
   useState,
 } from 'react';
 
-import { parseStringToDate } from '@/lib/dayjs/parse-string-to-date';
+import { parseStringToDate } from '~/lib/dayjs/parse-string-to-date';
 
-import { Input } from '@/components/ui/input';
+import { Input } from '~/components/ui/input';
 
 type UseDayPickerInputManagement = {
   inputValue: string;
@@ -66,9 +66,6 @@ export const useDatePickerInputManagement = (
     const isNewValue = !date.isSame(dateValue, 'date');
     if (!isNewValue) {
       setInputValue(date.format('DD/MM/YYYY'));
-      // To avoid the issue of non-selection when:
-      // * The input is focused with an already selected value
-      // * A new date is clicked directly
       return;
     }
 

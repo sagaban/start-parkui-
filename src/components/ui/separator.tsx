@@ -1,24 +1,34 @@
-import { Separator as SeparatorPrimitive } from '@base-ui/react/separator';
+import { ark } from '@ark-ui/react/factory';
+import type { ComponentProps } from 'react';
+import { styled } from 'styled-system/jsx';
+import { separator } from 'styled-system/recipes';
 
-import { cn } from '@/lib/tailwind/utils';
+const Root = styled(ark.div, separator);
 
-function Separator({
-  className,
-  orientation = 'horizontal',
-  ...props
-}: SeparatorPrimitive.Props) {
-  return (
-    <SeparatorPrimitive
-      data-slot="separator"
-      orientation={orientation}
-      className={cn(
-        'shrink-0 bg-border',
-        orientation === 'horizontal' ? 'h-[1px] w-full' : 'h-auto w-[1px]',
-        className
-      )}
-      {...props}
-    />
-  );
+export interface SeparatorProps extends ComponentProps<typeof Root> {
+  /**
+   * The orientation of the separator.
+   * @default "horizontal"
+   */
+  orientation?: 'horizontal' | 'vertical';
+  /**
+   * Whether the separator is purely decorative (no accessibility role).
+   * @default true
+   */
+  decorative?: boolean;
 }
 
-export { Separator };
+export const Separator = ({
+  orientation = 'horizontal',
+  decorative = true,
+  ...props
+}: SeparatorProps) => (
+  <Root
+    role={decorative ? undefined : 'separator'}
+    aria-orientation={decorative ? undefined : orientation}
+    orientation={orientation}
+    {...props}
+  />
+);
+
+Separator.displayName = 'Separator';

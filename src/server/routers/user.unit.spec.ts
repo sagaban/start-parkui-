@@ -1,15 +1,15 @@
 import { call } from '@orpc/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Prisma } from '@/server/db/generated/client';
+import { Prisma } from '~/server/db/generated/client';
 import {
   mockDb,
   mockGetSession,
   mockSession,
   mockUser,
   mockUserHasPermission,
-} from '@/server/routers/test-utils';
-import userRouter from '@/server/routers/user';
+} from '~/server/routers/test-utils';
+import userRouter from '~/server/routers/user';
 
 const { mockRemoveUser, mockRevokeUserSessions, mockRevokeUserSession } =
   vi.hoisted(() => ({
@@ -18,7 +18,7 @@ const { mockRemoveUser, mockRevokeUserSessions, mockRevokeUserSession } =
     mockRevokeUserSession: vi.fn(),
   }));
 
-vi.mock('@/server/auth', () => ({
+vi.mock('~/server/auth', () => ({
   auth: {
     api: {
       getSession: (...args: unknown[]) => mockGetSession(...args),

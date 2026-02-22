@@ -2,9 +2,11 @@ import { CheckCircle2Icon, CopyIcon } from 'lucide-react';
 import { ReactElement } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useClipboard } from '@/hooks/use-clipboard';
+import { css } from 'styled-system/css';
 
-import { Button } from '@/components/ui/button';
+import { useClipboard } from '~/hooks/use-clipboard';
+
+import { Button } from '~/components/ui/button';
 import {
   ResponsiveDrawer,
   ResponsiveDrawerBody,
@@ -13,46 +15,60 @@ import {
   ResponsiveDrawerHeader,
   ResponsiveDrawerTitle,
   ResponsiveDrawerTrigger,
-} from '@/components/ui/responsive-drawer';
+} from '~/components/ui/responsive-drawer';
 
-import { BuildInfoVersion } from '@/features/build-info/build-info-version';
+import { BuildInfoVersion } from '~/features/build-info/build-info-version';
 
 import buildInfo from './build-info.gen.json';
 
-export const BuildInfoDrawer = ({
-  children,
-  nativeButtonTrigger = true,
-}: {
-  children?: ReactElement;
-  nativeButtonTrigger?: boolean;
-}) => {
+export const BuildInfoDrawer = ({ children }: { children?: ReactElement }) => {
   const { t } = useTranslation(['buildInfo']);
   const { copyToClipboard, isCopied } = useClipboard();
 
   return (
     <ResponsiveDrawer>
       {children && (
-        <ResponsiveDrawerTrigger
-          nativeButton={nativeButtonTrigger}
-          render={children}
-        />
+        <ResponsiveDrawerTrigger asChild>{children}</ResponsiveDrawerTrigger>
       )}
-      <ResponsiveDrawerContent forceRenderOverlay>
-        <ResponsiveDrawerHeader className="gap-2 text-center">
+      <ResponsiveDrawerContent>
+        <ResponsiveDrawerHeader
+          className={css({ gap: '2', textAlign: 'center' })}
+        >
           <ResponsiveDrawerTitle>
             <BuildInfoVersion />
           </ResponsiveDrawerTitle>
-          <ResponsiveDrawerDescription className="flex min-h-6 items-center">
+          <ResponsiveDrawerDescription
+            className={css({
+              display: 'flex',
+              minH: '6',
+              alignItems: 'center',
+            })}
+          >
             {isCopied ? (
-              <span className="flex items-center gap-1 rounded-md bg-positive-100 px-1.5 py-1 text-xs font-medium text-positive-800 max-sm:mx-auto dark:bg-positive-600/30 dark:text-positive-100">
-                <CheckCircle2Icon className="size-3" />{' '}
+              <span
+                className={css({
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '1',
+                  borderRadius: 'md',
+                  bg: 'green.3',
+                  px: '1.5',
+                  py: '1',
+                  textStyle: 'xs',
+                  fontWeight: 'medium',
+                  color: 'green.11',
+                  smDown: { mx: 'auto' },
+                  _dark: { bg: 'green.a3', color: 'green.3' },
+                })}
+              >
+                <CheckCircle2Icon className={css({ w: '3', h: '3' })} />{' '}
                 {t('buildInfo:copiedToClipboard')}
               </span>
             ) : (
               <Button
                 size="xs"
-                variant="secondary"
-                className="max-sm:mx-auto"
+                variant="outline"
+                className={css({ smDown: { mx: 'auto' } })}
                 onClick={() =>
                   copyToClipboard(JSON.stringify(buildInfo, null, 2))
                 }
@@ -63,19 +79,39 @@ export const BuildInfoDrawer = ({
             )}
           </ResponsiveDrawerDescription>
         </ResponsiveDrawerHeader>
-        <ResponsiveDrawerBody className="min-w-0 pb-8">
-          <div className="flex flex-col">
+        <ResponsiveDrawerBody className={css({ minW: '0', pb: '8' })}>
+          <div className={css({ display: 'flex', flexDirection: 'column' })}>
             {Object.entries(buildInfo).map(([key, value]) => {
               if (key === 'display') return null;
               return (
                 <div
                   key={key}
-                  className="flex border-b py-2 text-sm first:border-t"
+                  className={css({
+                    display: 'flex',
+                    borderBottomWidth: '1px',
+                    py: '2',
+                    textStyle: 'sm',
+                    _first: { borderTopWidth: '1px' },
+                  })}
                 >
-                  <div className="w-24 font-medium text-muted-foreground capitalize">
+                  <div
+                    className={css({
+                      w: '24',
+                      fontWeight: 'medium',
+                      color: 'fg.muted',
+                      textTransform: 'capitalize',
+                    })}
+                  >
                     {key}
                   </div>
-                  <div className="min-w-0 flex-1 font-mono break-words">
+                  <div
+                    className={css({
+                      minW: '0',
+                      flex: '1',
+                      fontFamily: 'mono',
+                      wordBreak: 'break-word',
+                    })}
+                  >
                     {value}
                   </div>
                 </div>

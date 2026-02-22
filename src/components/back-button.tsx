@@ -1,10 +1,11 @@
 import { ArrowLeftIcon } from 'lucide-react';
 import { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
+import { css } from 'styled-system/css';
 
-import { useNavigateBack } from '@/hooks/use-navigate-back';
+import { useNavigateBack } from '~/hooks/use-navigate-back';
 
-import { ButtonLink } from '@/components/ui/button-link';
+import { ButtonLink } from '~/components/ui/button-link';
 
 export const BackButton = ({
   children,
@@ -16,8 +17,8 @@ export const BackButton = ({
 
   return (
     <ButtonLink
-      variant="ghost"
-      size="icon-sm"
+      variant="plain"
+      size="xs"
       onClick={(e) => {
         if (canGoBack) {
           e.preventDefault();
@@ -29,8 +30,10 @@ export const BackButton = ({
     >
       {children ?? (
         <>
-          <ArrowLeftIcon className="rtl:rotate-180" />
-          <span className="sr-only">{t('components:backButton.label')}</span>
+          <ArrowLeftIcon className={css({ _rtl: { rotate: '180deg' } })} />
+          <span className={css({ srOnly: true })}>
+            {t('components:backButton.label')}
+          </span>
         </>
       )}
     </ButtonLink>

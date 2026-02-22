@@ -1,23 +1,21 @@
 import { AlertCircleIcon } from 'lucide-react';
 import { ComponentProps, ReactNode, use } from 'react';
 import {
-  ControllerProps,
-  FieldError,
-  FieldErrors,
-  FieldPath,
-  FieldValues,
+  type ControllerProps,
+  type FieldError,
+  type FieldErrors,
+  type FieldPath,
+  type FieldValues,
   get,
   useFormState,
 } from 'react-hook-form';
+import { Box, Flex } from 'styled-system/jsx';
 
-import { cn } from '@/lib/tailwind/utils';
-
-import { useFormFieldUnsafe } from '@/components/form/form-field';
-
+import { useFormFieldUnsafe } from '~/components/form/form-field';
 import {
   FormFieldControllerContext,
-  FormFieldControllerContextValue,
-} from './form-field-controller/context';
+  type FormFieldControllerContextValue,
+} from '~/components/form/form-field-controller/context';
 
 type FormFieldErrorProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -36,7 +34,6 @@ export const FormFieldError = <
 >({
   className,
   children,
-
   ...props
 }: FormFieldErrorProps<TFieldValues, TName>) => {
   const fieldCtx = useFormFieldUnsafe();
@@ -81,17 +78,19 @@ export const FormFieldError = <
     : { ...props, control: undefined, name: undefined };
 
   return (
-    <div
+    <Flex
       id={fieldCtx?.errorId}
-      className={cn(
-        'flex animate-in gap-1 text-sm text-negative-600 slide-in-from-top-1 dark:text-negative-400',
-        className
-      )}
-      role="alert"
+      align="flex-start"
+      gap="1"
+      fontSize="sm"
+      color="error"
+      className={className}
       {...rest}
     >
-      <AlertCircleIcon size="1em" className="my-0.5 flex-none" />
+      <Box as="span" mt="0.5" flexShrink={0} display="inline-flex">
+        <AlertCircleIcon size="1em" />
+      </Box>
       {errorMessage}
-    </div>
+    </Flex>
   );
 };

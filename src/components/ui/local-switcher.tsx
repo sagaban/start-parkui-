@@ -1,63 +1,123 @@
+import {
+  MenuContent,
+  MenuItem,
+  MenuItemIndicator,
+  MenuPositioner,
+  MenuRoot,
+  MenuTrigger,
+} from '@ark-ui/react/menu';
 import { CheckIcon, ChevronsUpDownIcon, LanguagesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { css } from 'styled-system/css';
+import { Box, Flex, VisuallyHidden } from 'styled-system/jsx';
 
-import { AVAILABLE_LANGUAGES, LanguageKey } from '@/lib/i18n/constants';
-import { cn } from '@/lib/tailwind/utils';
+import { Button } from './button';
 
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import { AVAILABLE_LANGUAGES, type LanguageKey } from '~/lib/i18n/constants';
+
+const menuContentClass = css({
+  minW: '8rem',
+  overflow: 'hidden',
+  rounded: 'l2',
+  bg: 'gray.2',
+  p: '1',
+  shadow: 'lg',
+  borderWidth: '1px',
+  borderColor: 'border',
+  zIndex: 'dropdown',
+});
+
+const menuItemClass = css({
+  display: 'flex',
+  alignItems: 'flex-start',
+  gap: '2',
+  cursor: 'pointer',
+  rounded: 'l1',
+  px: '2',
+  py: '1.5',
+  fontSize: 'sm',
+  outline: 'none',
+  _hover: { bg: 'fg.subtle/10' },
+  _focus: { bg: 'fg.subtle/10' },
+});
 
 export const LocalSwitcher = (props: { iconOnly?: boolean }) => {
   const { i18n, t } = useTranslation(['common']);
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            variant={props.iconOnly ? 'ghost' : 'link'}
-            size={props.iconOnly ? 'icon' : 'default'}
-          />
-        }
-      >
-        <LanguagesIcon className="opacity-50" />
-        <span className={cn(props.iconOnly && 'sr-only')}>
-          {t(`common:languages.values.${i18n.language as LanguageKey}`)}
-        </span>
-        {!props.iconOnly && <ChevronsUpDownIcon className="opacity-50" />}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent>
-        {AVAILABLE_LANGUAGES.map((language) => (
-          <DropdownMenuItem
-            key={language.key}
-            onClick={() => {
-              i18n.changeLanguage(language.key);
-            }}
+    <MenuRoot>
+      <MenuTrigger asChild>
+        <Button
+          variant="plain"
+          color="fg.muted"
+          size={props.iconOnly ? 'sm' : 'md'}
+        >
+          <Box
+            as="span"
+            opacity="0.5"
+            display="inline-flex"
+            alignItems="center"
           >
-            <CheckIcon
-              className={cn(
-                'mt-0.5 size-4 self-start text-current',
-                i18n.language === language.key ? 'opacity-100' : 'opacity-0'
-              )}
-            />
-            <span className="flex flex-col">
-              <span>{t(`common:languages.values.${language.key}`)}</span>
-              {language.key !== i18n.language && (
-                <span className="text-xs opacity-60">
-                  {t(`common:languages.values.${language.key}`, {
-                    lng: language.key,
-                  })}
-                </span>
-              )}
-            </span>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+            <LanguagesIcon />
+          </Box>
+          {props.iconOnly ? (
+            <VisuallyHidden>
+              {t(`common:languages.values.${i18n.language as LanguageKey}`)}
+            </VisuallyHidden>
+          ) : (
+            <>
+              <Box as="span">
+                {t(`common:languages.values.${i18n.language as LanguageKey}`)}
+              </Box>
+              <Box
+                as="span"
+                opacity="0.5"
+                display="inline-flex"
+                alignItems="center"
+              >
+                <ChevronsUpDownIcon />
+              </Box>
+            </>
+          )}
+        </Button>
+      </MenuTrigger>
+      <MenuPositioner>
+        <MenuContent className={menuContentClass}>
+          {AVAILABLE_LANGUAGES.map((language) => (
+            <MenuItem
+              key={language.key}
+              value={language.key}
+              className={menuItemClass}
+              onSelect={() => {
+                i18n.changeLanguage(language.key);
+              }}
+            >
+              <MenuItemIndicator>
+                <Box
+                  as="span"
+                  mt="0.5"
+                  display="inline-flex"
+                  opacity={i18n.language === language.key ? 1 : 0}
+                >
+                  <CheckIcon />
+                </Box>
+              </MenuItemIndicator>
+              <Flex flexDirection="column" gap="0">
+                <Box as="span">
+                  {t(`common:languages.values.${language.key}`)}
+                </Box>
+                {language.key !== i18n.language && (
+                  <Box as="span" fontSize="xs" opacity="0.6">
+                    {t(`common:languages.values.${language.key}`, {
+                      lng: language.key,
+                    })}
+                  </Box>
+                )}
+              </Flex>
+            </MenuItem>
+          ))}
+        </MenuContent>
+      </MenuPositioner>
+    </MenuRoot>
   );
 };

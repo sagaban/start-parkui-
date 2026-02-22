@@ -5,8 +5,8 @@ import {
 } from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
 
-import { envClient } from '@/env/client';
-import type { Auth } from '@/server/auth';
+import { envClient } from '~/env/client';
+import type { Auth } from '~/server/auth';
 
 import { permissions } from './permissions';
 

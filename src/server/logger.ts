@@ -3,7 +3,7 @@ import pino from 'pino';
 import pretty from 'pino-pretty';
 import { z } from 'zod';
 
-import { envServer } from '@/env/server';
+import { envServer } from '~/env/server';
 
 const options: pino.LoggerOptions = { level: envServer.LOGGER_LEVEL };
 
