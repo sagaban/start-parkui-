@@ -51,7 +51,7 @@ export const PageLayoutTopBar = (props: {
           overflow: 'hidden',
           borderBottomWidth: '1px',
           borderBottomColor: 'gray.4',
-          bg: 'gray.1',
+          bg: 'gray.surface.bg',
           pt: 'env(safe-area-inset-top)',
           md: {
             mt: '-1px',
@@ -119,7 +119,7 @@ export const PageLayoutTopBarTitle = (props: {
     <h1
       className={cx(
         css({
-          minW: '0',
+          minW: '5rem',
           truncate: true,
           textStyle: 'base',
           fontWeight: 'medium',

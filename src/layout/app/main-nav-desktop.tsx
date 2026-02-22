@@ -26,7 +26,7 @@ export const MainNavDesktop = () => {
           alignItems: 'center',
           borderBottomWidth: '1px',
           borderBottomColor: 'gray.4',
-          bg: 'gray.1',
+          bg: 'gray.surface.bg',
           pt: 'env(safe-area-inset-top)',
         })}
         style={{ height: HEIGHT }}

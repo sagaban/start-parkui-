@@ -56,8 +56,7 @@ const sidebarProviderClass = css({
   flex: '1',
   flexDirection: 'row',
   '&:has([data-variant=inset])': {
-    bg: 'gray.1',
-    _dark: { bg: 'gray.2' },
+    bg: 'gray.surface.bg',
   },
 });
 
@@ -159,15 +158,13 @@ const sidebarNoneClass = css({
   h: 'full',
   w: 'var(--sidebar-width)',
   flexDirection: 'column',
-  bg: 'gray.1',
-  _dark: { bg: 'gray.2' },
+  bg: 'gray.surface.bg',
   color: 'gray.12',
 });
 
 const sidebarMobileContentClass = css({
   w: 'var(--sidebar-width)',
-  bg: 'gray.1',
-  _dark: { bg: 'gray.2' },
+  bg: 'gray.surface.bg',
   p: '0',
   pt: 'env(safe-area-inset-top)',
   pb: 'env(safe-area-inset-bottom)',
@@ -248,8 +245,7 @@ const sidebarInnerClass = css({
   h: 'full',
   w: 'full',
   flexDirection: 'column',
-  bg: 'gray.1',
-  _dark: { bg: 'gray.2' },
+  bg: 'gray.surface.bg',
   _sidebarVariantFloating: {
     rounded: 'lg',
     border: '1px solid var(--colors-gray-4)',
@@ -442,7 +438,7 @@ const sidebarRailClass = css({
   _sidebarCollapsibleOffcanvas: {
     transform: 'translateX(0)',
     _after: { left: '100%' },
-    _hover: { bg: 'gray.1', _dark: { bg: 'gray.2' } },
+    _hover: { bg: 'gray.surface.bg' },
   },
   '[data-side=left][data-collapsible=offcanvas] &': { right: '-2' },
   '[data-side=right][data-collapsible=offcanvas] &': { left: '-2' },
@@ -498,7 +494,7 @@ function SidebarInset({ className, ...props }: React.ComponentProps<'main'>) {
 const sidebarInputClass = css({
   h: '8',
   w: 'full',
-  bg: 'gray.1',
+  bg: 'gray.surface.bg',
   shadow: 'none',
 });
 
@@ -823,7 +819,7 @@ const sidebarMenuButtonStyles = cva({
     variant: {
       default: {},
       outline: {
-        bg: 'gray.1',
+        bg: 'gray.surface.bg',
         shadow: '0 0 0 1px var(--colors-gray-4)',
         _hover: {
           bg: 'gray.a3',

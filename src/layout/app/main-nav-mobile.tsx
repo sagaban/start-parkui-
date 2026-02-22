@@ -24,7 +24,7 @@ export const MainNavMobile = () => {
           display: 'flex',
           borderTopWidth: '1px',
           borderTopColor: 'gray.4',
-          bg: 'gray.1',
+          bg: 'gray.surface.bg',
           px: '4',
           pb: 'env(safe-area-inset-bottom)',
         })}

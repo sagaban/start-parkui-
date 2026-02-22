@@ -22,7 +22,7 @@ export const DataList = ({
           overflowY: 'hidden',
           rounded: 'sm',
           borderWidth: '1px',
-          bg: 'bg.default',
+          bg: 'gray.surface.bg',
         }),
         className
       )}
@@ -49,7 +49,7 @@ export const DataListRow = ({
           transitionDuration: '200ms',
           _last: { borderBottomWidth: '0' },
           ...(withHover && {
-            _hover: { bg: 'bg.subtle' },
+            _hover: { bg: 'gray.surface.bg.hover' },
           }),
         }),
         className

@@ -49,7 +49,7 @@ export const PageLayoutTopBar = (props: {
           flexShrink: 0,
           alignItems: 'flex-end',
           borderBottomWidth: '1px',
-          bg: 'gray.1',
+          bg: 'gray.surface.bg',
           px: '4',
         }),
         props.className
@@ -130,7 +130,7 @@ export const PageLayoutTopBarTitle = (props: {
     <h1
       className={cx(
         css({
-          minW: '0',
+          minW: '5rem',
           truncate: true,
           textStyle: 'base',
           fontWeight: 'medium',
