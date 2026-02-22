@@ -23,10 +23,9 @@ export const LayoutLogin = (props: {
       className={css({
         display: 'flex',
         flex: '1',
-        bg: 'white',
+        bg: 'gray.1',
         pt: 'safe-top',
         pb: 'safe-bottom',
-        _dark: { bg: 'neutral.950' },
       })}
       data-testid="layout-login"
     >
@@ -93,7 +92,7 @@ export const LayoutLogin = (props: {
           flex: '1',
           alignItems: 'center',
           justifyContent: 'center',
-          bg: 'muted',
+          bg: 'gray.3',
           lg: { display: 'flex' },
         })}
       >

@@ -24,14 +24,10 @@ export const MainNavMobile = () => {
           left: '0',
           display: 'flex',
           borderTopWidth: '1px',
-          borderTopColor: 'neutral.200',
-          bg: 'white',
+          borderTopColor: 'gray.4',
+          bg: 'gray.1',
           px: '4',
           pb: 'env(safe-area-inset-bottom)',
-          _dark: {
-            borderTopColor: 'neutral.800',
-            bg: 'neutral.900',
-          },
         })}
         style={{ height: HEIGHT }}
       >
@@ -61,8 +57,7 @@ const Item = ({
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        color: 'neutral.500',
-        _dark: { color: 'neutral.400' },
+        color: 'gray.9',
         '&.active': { color: 'colorPalette.default' },
       })}
     >

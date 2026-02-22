@@ -59,7 +59,7 @@ export const DemoModeDrawer = () => {
           <pre
             className={css({
               borderRadius: 'md',
-              bg: 'neutral.800',
+              bg: 'gray.3',
               px: '4',
               py: '3',
               fontFamily: 'mono',

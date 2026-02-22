@@ -51,16 +51,12 @@ export const PageLayoutTopBar = (props: {
           justifyContent: 'flex-end',
           overflow: 'hidden',
           borderBottomWidth: '1px',
-          borderBottomColor: 'neutral.200',
-          bg: 'white',
+          borderBottomColor: 'gray.4',
+          bg: 'gray.1',
           pt: 'env(safe-area-inset-top)',
           md: {
             mt: '-1px',
             '--page-layout-topbar-height': '48px',
-          },
-          _dark: {
-            borderBottomColor: 'neutral.800',
-            bg: 'neutral.900',
           },
         }),
         props.className

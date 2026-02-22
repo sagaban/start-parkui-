@@ -26,13 +26,9 @@ export const MainNavDesktop = () => {
           display: 'flex',
           alignItems: 'center',
           borderBottomWidth: '1px',
-          borderBottomColor: 'neutral.200',
-          bg: 'white',
+          borderBottomColor: 'gray.4',
+          bg: 'gray.1',
           pt: 'env(safe-area-inset-top)',
-          _dark: {
-            borderBottomColor: 'neutral.800',
-            bg: 'neutral.900',
-          },
         })}
         style={{ height: HEIGHT }}
       >
@@ -81,13 +77,9 @@ const Item = ({
         borderRadius: 'md',
         px: '2.5',
         py: '2',
-        color: 'neutral.500',
+        color: 'gray.9',
         transition: 'all',
-        _hover: { bg: 'black/5' },
-        _dark: {
-          color: 'neutral.400',
-          _hover: { bg: 'white/5' },
-        },
+        _hover: { bg: 'gray.a3' },
         '&.active': { color: 'colorPalette.default' },
       })}
     >

@@ -36,11 +36,10 @@ export const LoginEmailHint = () => {
             className={css({
               cursor: 'pointer',
               fontWeight: 'medium',
-              color: 'neutral.900',
+              color: 'fg.default',
               textDecoration: 'underline',
               textUnderlineOffset: '4px',
               _hover: { textDecoration: 'none' },
-              _dark: { color: 'white' },
             })}
             onClick={() =>
               form.setValue('email', mockedEmail, {
@@ -79,11 +78,10 @@ export const LoginEmailOtpHint = () => {
             className={css({
               cursor: 'pointer',
               fontWeight: 'medium',
-              color: 'neutral.900',
+              color: 'fg.default',
               textDecoration: 'underline',
               textUnderlineOffset: '4px',
               _hover: { textDecoration: 'none' },
-              _dark: { color: 'white' },
             })}
             onClick={() =>
               form.setValue('otp', AUTH_EMAIL_OTP_MOCKED, {

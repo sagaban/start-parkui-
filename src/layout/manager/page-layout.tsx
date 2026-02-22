@@ -50,9 +50,8 @@ export const PageLayoutTopBar = (props: {
           flexShrink: 0,
           alignItems: 'flex-end',
           borderBottomWidth: '1px',
-          bg: 'white',
+          bg: 'gray.1',
           px: '4',
-          _dark: { bg: 'neutral.900' },
         }),
         props.className
       )}

@@ -24,7 +24,7 @@ export const BookCover = (props: {
           justifyContent: 'space-between',
           overflow: 'hidden',
           borderRadius: 'sm',
-          bg: 'neutral.800',
+          bg: 'gray.3',
           p: '[10%]',
           pl: '[16%]',
           color: 'white',
