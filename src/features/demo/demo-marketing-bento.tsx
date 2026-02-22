@@ -5,9 +5,9 @@ export const DemoMarketingBento = () => {
     <div
       className={css({
         display: 'grid',
-        gridTemplateColumns: '2',
+        gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
         gap: '2',
-        sm: { gridTemplateColumns: '3' },
+        sm: { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' },
       })}
     >
       <div

@@ -16,7 +16,7 @@ export const PageDashboard = () => {
       <PageLayoutTopBar>
         <PageLayoutTopBarTitle>Dashboard</PageLayoutTopBarTitle>
       </PageLayoutTopBar>
-      <PageLayoutContent containerClassName="max-w-4xl">
+      <PageLayoutContent containerClassName={css({ maxW: '4xl' })}>
         <div
           className={css({
             display: 'flex',

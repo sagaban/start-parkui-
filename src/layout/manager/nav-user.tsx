@@ -24,6 +24,7 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
+  DropdownMenuPositioner,
   DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 import {
@@ -33,6 +34,8 @@ import {
   useSidebar,
 } from '~/components/ui/sidebar';
 import { themes } from '~/components/ui/theme-switcher';
+
+import { useDisclosure } from '~/hooks/use-disclosure';
 
 import { authClient } from '~/features/auth/client';
 import { ConfirmSignOut } from '~/features/auth/confirm-signout';
@@ -46,6 +49,8 @@ export function NavUser() {
   const session = authClient.useSession();
   const { setOpenMobile } = useSidebar();
   const { theme, setTheme } = useTheme();
+  const buildInfoDrawer = useDisclosure();
+  const signOutDrawer = useDisclosure();
 
   const user = {
     avatar: session.data?.user.image ?? undefined,
@@ -60,6 +65,7 @@ export function NavUser() {
           positioning={{
             placement: isMobile ? 'bottom-end' : 'right-end',
             offset: { mainAxis: 4 },
+            strategy: 'fixed',
           }}
         >
           <DropdownMenuTrigger asChild>
@@ -96,130 +102,129 @@ export function NavUser() {
               />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
-          <DropdownMenuContent
-            className={css({ minW: '56', borderRadius: 'lg' })}
-          >
-            <DropdownMenuGroup>
-              <DropdownMenuLabel
-                className={css({ p: '0', fontWeight: 'normal' })}
-              >
-                <div
-                  className={css({
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '2',
-                    px: '1',
-                    py: '1.5',
-                    textAlign: 'left',
-                    textStyle: 'sm',
-                  })}
+          <DropdownMenuPositioner>
+            <DropdownMenuContent
+              className={css({ minW: '56', maxH: 'none', borderRadius: 'lg' })}
+            >
+              <DropdownMenuGroup>
+                <DropdownMenuLabel
+                  className={css({ p: '0', fontWeight: 'normal' })}
                 >
-                  <Avatar.Root className={css({ w: '8', h: '8' })}>
-                    <Avatar.Image src={user.avatar} alt={user.name} />
-                    <Avatar.Fallback name={user.name ?? ''} />
-                  </Avatar.Root>
                   <div
                     className={css({
-                      display: 'grid',
-                      flex: '1',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '2',
+                      px: '1',
+                      py: '1.5',
                       textAlign: 'left',
                       textStyle: 'sm',
-                      lineHeight: 'tight',
                     })}
                   >
-                    <span
+                    <Avatar.Root className={css({ w: '8', h: '8' })}>
+                      <Avatar.Image src={user.avatar} alt={user.name} />
+                      <Avatar.Fallback name={user.name ?? ''} />
+                    </Avatar.Root>
+                    <div
                       className={css({
-                        truncate: true,
-                        fontWeight: 'semibold',
+                        display: 'grid',
+                        flex: '1',
+                        textAlign: 'left',
+                        textStyle: 'sm',
+                        lineHeight: 'tight',
                       })}
                     >
-                      {user.name}
-                    </span>
-                    <span
-                      className={css({
-                        truncate: true,
-                        textStyle: 'xs',
-                        color: 'fg.muted',
-                      })}
-                    >
-                      {user.email}
-                    </span>
+                      <span
+                        className={css({
+                          truncate: true,
+                          fontWeight: 'semibold',
+                        })}
+                      >
+                        {user.name}
+                      </span>
+                      <span
+                        className={css({
+                          truncate: true,
+                          textStyle: 'xs',
+                          color: 'fg.muted',
+                        })}
+                      >
+                        {user.email}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem value="account" asChild>
-                <Link
-                  to="/manager/account"
-                  onClick={() => setOpenMobile(false)}
-                >
-                  <CircleUserIcon />
-                  {t('layout:nav.account')}
-                </Link>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuRadioGroup
-              value={theme}
-              onValueChange={(details) => setTheme(details.value)}
-            >
-              {themes.map((item) => (
-                <DropdownMenuRadioItem key={item} value={item}>
-                  {match(item)
-                    .with('system', () => (
-                      <SunMoonIcon className={css({ color: 'fg.muted' })} />
-                    ))
-                    .with('light', () => (
-                      <SunIcon className={css({ color: 'fg.muted' })} />
-                    ))
-                    .with('dark', () => (
-                      <MoonIcon className={css({ color: 'fg.muted' })} />
-                    ))
-                    .exhaustive()}
-                  {t(`common:themes.values.${item}`)}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <WithPermissions
-                permissions={[
-                  {
-                    apps: ['app'],
-                  },
-                ]}
-              >
-                <DropdownMenuItem value="open-app" asChild>
-                  <Link to="/app">
-                    <MonitorSmartphoneIcon />
-                    {t('layout:nav.openApp')}
+                </DropdownMenuLabel>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <DropdownMenuItem value="account" asChild>
+                  <Link
+                    to="/manager/account"
+                    onClick={() => setOpenMobile(false)}
+                  >
+                    <CircleUserIcon />
+                    {t('layout:nav.account')}
                   </Link>
                 </DropdownMenuItem>
-              </WithPermissions>
-              <DropdownMenuItem value="api-docs" asChild>
-                <a
-                  href="/api/openapi/app"
-                  target="_blank"
-                  rel="noreferrer noopener"
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuRadioGroup
+                value={theme}
+                onValueChange={(details) => setTheme(details.value)}
+              >
+                {themes.map((item) => (
+                  <DropdownMenuRadioItem key={item} value={item}>
+                    {match(item)
+                      .with('system', () => (
+                        <SunMoonIcon className={css({ color: 'fg.muted' })} />
+                      ))
+                      .with('light', () => (
+                        <SunIcon className={css({ color: 'fg.muted' })} />
+                      ))
+                      .with('dark', () => (
+                        <MoonIcon className={css({ color: 'fg.muted' })} />
+                      ))
+                      .exhaustive()}
+                    {t(`common:themes.values.${item}`)}
+                  </DropdownMenuRadioItem>
+                ))}
+              </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuGroup>
+                <WithPermissions
+                  permissions={[
+                    {
+                      apps: ['app'],
+                    },
+                  ]}
                 >
-                  <BookOpenIcon />
-                  {t('layout:nav.apiDocumentation')}
-                </a>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <ConfirmSignOut>
-              <DropdownMenuItem value="sign-out">
+                  <DropdownMenuItem value="open-app" asChild>
+                    <Link to="/app">
+                      <MonitorSmartphoneIcon />
+                      {t('layout:nav.openApp')}
+                    </Link>
+                  </DropdownMenuItem>
+                </WithPermissions>
+                <DropdownMenuItem value="api-docs" asChild>
+                  <a
+                    href="/api/openapi/app"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <BookOpenIcon />
+                    {t('layout:nav.apiDocumentation')}
+                  </a>
+                </DropdownMenuItem>
+              </DropdownMenuGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem value="sign-out" onClick={signOutDrawer.open}>
                 <LogOutIcon />
                 {t('auth:signOut.action')}
               </DropdownMenuItem>
-            </ConfirmSignOut>
-            <DropdownMenuSeparator />
-            <BuildInfoDrawer>
+              <DropdownMenuSeparator />
               <DropdownMenuItem
                 value="build-info"
+                onClick={buildInfoDrawer.open}
                 className={css({
                   py: '1',
                   textStyle: 'xs',
@@ -228,9 +233,17 @@ export function NavUser() {
               >
                 <BuildInfoVersion />
               </DropdownMenuItem>
-            </BuildInfoDrawer>
-          </DropdownMenuContent>
+            </DropdownMenuContent>
+          </DropdownMenuPositioner>
         </DropdownMenu>
+        <ConfirmSignOut
+          open={signOutDrawer.isOpen}
+          onClose={signOutDrawer.close}
+        />
+        <BuildInfoDrawer
+          open={buildInfoDrawer.isOpen}
+          onClose={buildInfoDrawer.close}
+        />
       </SidebarMenuItem>
     </SidebarMenu>
   );

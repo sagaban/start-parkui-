@@ -113,10 +113,8 @@ export const LayoutLogin = (props: {
             animation: 'float-in-space 8s ease-in-out infinite',
             pointerEvents: 'none',
             position: 'absolute',
-            top: '1/2',
-            left: '1/2',
+            inset: '50%',
             w: '52',
-            translate: '-50% -50%',
           })}
         />
       </div>
